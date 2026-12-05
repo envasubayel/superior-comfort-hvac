@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Electrical · Superior Comfort Heating &amp; Cooling (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+
+<!-- =====================================================================
+     ContactBlock: the ONE source for phone, email, address, hours, license.
+     DESIGN-SYSTEM.md §5.13 (kept verbatim in §6). Every [data-contact]
+     element is filled from here; no contact string is typed anywhere else.
+     ===================================================================== -->
+<script type="application/json" id="site-contact">
+{
+  "phone":   {"value":"(734) 929-9821","e164":"+17349299821","verified":true},
+  "address": {"value":"27518 Telegraph Rd, Flat Rock, MI 48134","street":"27518 Telegraph Rd","locality":"Flat Rock","region":"MI","postal":"48134","verified":true}
+}
+</script>
+
+<style>
+/* =====================================================================
+   Superior Comfort · Homepage v0.3 · Arventa adaptation
+   Tokens: DESIGN-SYSTEM.md §6.8 (brand base unchanged from v0.1).
+   Content: docs/ux/homepage-demo-content.md · Images: docs/ux/homepage-images.md
+   Final touches 2026-12-05 (ENVA-DECISIONS.md): VERIFY and DEMO marks removed; content is final.
+   ===================================================================== */
+:root{
+  /* colour: v0.1 brand base, unchanged */
+  --cream-50:#FAF8F2; --cream-100:#F7F5EF; --cream-200:#EFEAD9;
+  --stone-100:#E8E2D5; --stone-300:#C9C0AC; --stone-500:#8A8171;
+  --ink-900:#1C1A17; --ink-700:#3A3733; --ink-500:#6B665E;
+  --forest-900:#14291D; --forest-700:#1F3D2B; --forest-500:#2E5A41; --forest-100:#DCE8DF;
+  /* logo colours (Enva 2026-12-05): navy = secondary dark (footer, logo lockups); teal = secondary accent, marks only on light, text only on navy */
+  --navy-900:#1D384C; --teal-400:#7ECDC3; /* measured from logo.png (dominant band / ribbon), switched 2026-12-05 */
+  --ember-700:#A8431F; --ember-600:#C4532A; --ember-500:#D96A3D; --ember-100:#FBE9E0;
+  --white:#FFFFFF; --error:#B3261E;
+
+  /* colour: new in v0.3 (utility, not brand) */
+  --photo-dusk:#3B4659;
+  --scrim-photo:rgba(28,26,23,.50);
+  --scrim-band:rgba(28,26,23,.24);
+  --line-inverse-c:rgba(255,255,255,.20);
+  --line-inverse:1px solid var(--line-inverse-c);
+  --surface-card:var(--white);
+  --line:1px solid var(--stone-100);
+  --border-input:1px solid var(--stone-500);
+
+  /* type */
+  --font-display:"Fraunces", Georgia, serif; --font-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif-axes:"opsz" 144, "SOFT" 0, "WONK" 0;
+  --tracking-display:-0.02em; --tracking-h3:-0.01em; --tracking-caption:0.08em;
+  --text-display-size:48px; --text-display-lh:1.08;
+  --text-h2-size:36px;      --text-h2-lh:1.11;
+  --text-h3-size:24px;      --text-h3-lh:1.25;
+  --text-lede-size:18px;    --text-lede-lh:28px;
+  --text-body-size:16px;    --text-body-lh:26px;
+  --text-small-size:14px;   --text-small-lh:20px;
+  --text-caption-size:12px; --text-caption-lh:16px;
+  --text-price-size:28px;   --text-price-lh:32px;
+
+  /* space + layout */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px;
+  --space-8:32px; --space-10:40px; --space-12:48px; --space-16:64px; --space-20:80px;
+  --space-24:96px; --space-32:128px; --space-40:160px;
+  --section-space:clamp(80px, 11.111vw, 160px);
+  --grid-margin:20px; --grid-gutter:16px; --card-pad:24px;
+  --container-max:1360px; --hero-inset:8px;
+  --nav-h:64px; --nav-top:16px;
+
+  /* shape */
+  --radius-xs:4px; --radius-sm:6px; --radius-md:8px; --radius-lg:12px;
+  --radius-xl:20px; --radius-2xl:24px; --radius-full:999px;
+  --radius-card:var(--radius-lg); --radius-panel:var(--radius-lg);
+
+  /* icons + buttons */
+  --icon-stroke:1.5; --icon-sm:20px; --icon-md:24px; --icon-lg:32px;
+  --btn-h-l:56px; --btn-h-m:48px; --btn-inset:4px; --btn-chip-l:48px; --btn-chip-m:40px;
+  --btn-radius:var(--radius-sm); --chip-radius:var(--radius-xs);
+
+  /* motion */
+  --duration-fast:150ms; --duration-base:240ms; --duration-slow:400ms;
+  --ease-out:cubic-bezier(0.22,1,0.36,1);
+  /* Arventa motion (final touches 2026-12-05; values read from arventa.webflow.io's IX3 timelines) */
+  --duration-reveal:500ms; --duration-hover:350ms; --duration-load:600ms;
+  --delay-reveal:200ms; --delay-reveal-2:250ms; --delay-reveal-3:400ms; --stagger-multi:150ms; --stagger-char:20ms;
+  --shift-reveal:16px; --shift-reveal-s:8px; --shift-multi:10px; --shift-nav:16px; --shift-menu:4px; --shift-hover:6px; --mark-hover:6px;
+  --zoom-from:1.12; --duration-draw:900ms; --duration-count:1200ms; --stagger-word:60ms; --shift-lift:6px; --tilt-from:30deg; --tilt-perspective:1200px; --tilt-range:480px;
+
+  /* focus (approved f) */
+  --focus-ring:2px solid var(--forest-700); --focus-ring-dark:2px solid var(--cream-100); --focus-offset:2px;
+
+  /* layers (§6.8 note) */
+  --z-content:1; --z-nav:20; --z-menu:21; --z-bar:30; --z-toast:40;
+}
+@media (min-width:768px){ :root{ --grid-margin:32px; } }
+@media (min-width:1024px){ :root{
+  --grid-margin:40px; --grid-gutter:20px; --card-pad:32px;
+  --text-display-size:clamp(64px, 6.111vw, 88px); --text-display-lh:1.05;
+  --text-h2-size:clamp(44px, 3.889vw, 56px);      --text-h2-lh:1.07;
+  --text-h3-size:32px; --text-h3-lh:1.25;
+  --text-lede-size:20px; --text-lede-lh:30px;
+  --text-price-size:36px; --text-price-lh:40px;
+  --radius-card:var(--radius-xl); --radius-panel:var(--radius-2xl);
+} }
+@media (prefers-reduced-motion:reduce){ :root{ --duration-fast:0ms; --duration-base:0ms; --duration-slow:0ms; --duration-reveal:0ms; --duration-hover:0ms; --duration-load:0ms; } }
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--space-4)}
+@media (min-width:1024px){html{scroll-padding-top:calc(var(--nav-top) + var(--nav-h) + var(--space-4))}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--cream-100);color:var(--ink-700);font:400 var(--text-body-size)/var(--text-body-lh) var(--font-body);
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(var(--space-20) + env(safe-area-inset-bottom))}
+@media (min-width:1024px){body{padding-bottom:0}}
+img{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:400}
+ul,ol{margin:0;padding:0}
+button,input,select{font:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.on-dark :focus-visible{outline:var(--focus-ring-dark)}
+.skip{position:absolute;left:var(--space-4);top:-100px;z-index:var(--z-toast);padding:var(--space-3) var(--space-4);background:var(--white);color:var(--forest-700);font-weight:600;border-radius:var(--radius-sm)}
+.skip:focus{top:var(--space-4)}
+.nowrap{white-space:nowrap}
+@media (max-width:1023.98px){.hide-m{display:none !important}}
+@media (min-width:1024px){.hide-d{display:none !important}}
+
+.wrap{width:min(100% - 2 * var(--grid-margin), var(--container-max));margin-inline:auto}
+@media (min-width:1024px){
+  .g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gutter)}
+}
+
+/* ---------- icons (§6.4.6): one 1.5-stroke set, bare, currentColor ---------- */
+.i{width:var(--icon-sm);height:var(--icon-sm);flex:none;fill:none;stroke:currentColor;stroke-width:var(--icon-stroke);stroke-linecap:round;stroke-linejoin:round}
+.i use{vector-effect:non-scaling-stroke}
+.i-md{width:var(--icon-md);height:var(--icon-md)}
+.i-lg{width:var(--icon-lg);height:var(--icon-lg)}
+
+/* ---------- type roles (§6.3.1) ---------- */
+.display{font-family:var(--font-display);font-weight:400;font-variation-settings:var(--serif-axes);font-size:var(--text-display-size);line-height:var(--text-display-lh);letter-spacing:var(--tracking-display);text-wrap:balance}
+.h2{font-family:var(--font-display);font-weight:400;font-variation-settings:var(--serif-axes);font-size:var(--text-h2-size);line-height:var(--text-h2-lh);letter-spacing:var(--tracking-display);color:var(--ink-900);text-wrap:balance}
+.h3{font-family:var(--font-display);font-weight:400;font-optical-sizing:auto;font-size:var(--text-h3-size);line-height:var(--text-h3-lh);letter-spacing:var(--tracking-h3);color:var(--ink-900)}
+.lede{font-size:var(--text-lede-size);line-height:var(--text-lede-lh);color:var(--ink-700);max-width:60ch}
+.small{font-size:var(--text-small-size);line-height:var(--text-small-lh)}
+.muted{color:var(--ink-500)}
+
+/* Eyebrow (§6.4.3): 6px square marker + small caps label (uppercase per Arventa-Reference.md, Q37) */
+.eb{display:inline-flex;align-items:center;gap:var(--space-2);font:500 var(--text-caption-size)/var(--text-caption-lh) var(--font-body);letter-spacing:var(--tracking-caption);text-transform:uppercase;color:var(--ink-500)}
+.eb::before{content:"";width:6px;height:6px;background:var(--ember-600);flex:none}
+.on-dark .eb{color:var(--forest-100)}
+.on-dark .eb::before{background:var(--cream-100)}
+
+/* ---------- VerifyTag (kept) + DemoTag (new) §6.4.4 ---------- */
+.vfy{display:inline-flex;align-items:center;vertical-align:middle;padding:0 var(--space-1);border:1px dashed var(--stone-500);border-radius:var(--radius-sm);
+  font:500 var(--text-caption-size)/var(--text-caption-lh) var(--font-body);letter-spacing:var(--tracking-caption);text-transform:uppercase;color:var(--ink-500);white-space:nowrap}
+.on-dark .vfy{color:var(--forest-100);border-color:var(--forest-100)}
+.btn--ember .vfy{color:var(--white);border-color:var(--white)}
+.btn--forest .vfy{color:var(--forest-100);border-color:var(--forest-100)}
+.vfy--photo{background:var(--white);color:var(--ink-900);border-color:var(--stone-500)}
+.demo-tag{display:inline-flex;align-items:center;height:24px;padding:0 var(--space-2);border-radius:var(--radius-xs);background:var(--ink-900);color:var(--white);
+  font:500 var(--text-caption-size)/var(--text-caption-lh) var(--font-body);letter-spacing:var(--tracking-caption);text-transform:uppercase;white-space:nowrap}
+.demo-tag--inv{background:var(--white);color:var(--ink-900)}
+
+/* ---------- Buttons (§6.4.1): chip, solid ember, forest. Nothing else. ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:var(--btn-h-m);padding:var(--btn-inset) var(--btn-inset) var(--btn-inset) var(--space-5);
+  border:0;border-radius:var(--btn-radius);background:var(--white);color:var(--ink-900);font:500 16px/1.2 var(--font-body);text-decoration:none;white-space:nowrap;cursor:pointer;
+  transition:background-color var(--duration-fast) var(--ease-out),transform var(--duration-fast) var(--ease-out)}
+.btn:has(.chip){position:relative}
+.btn:has(.chip)::before{content:"";position:absolute;left:var(--space-3);top:50%;width:var(--mark-hover);height:var(--mark-hover);margin-top:calc(var(--mark-hover) / -2);border-radius:1px;background:var(--ember-600);transform:scaleX(0);transform-origin:left center;transition:transform var(--duration-hover) var(--ease-out)}
+.btn--ember:has(.chip)::before{background:var(--white)}
+.btn:has(.chip){transition:background-color var(--duration-fast) var(--ease-out),transform var(--duration-fast) var(--ease-out),padding var(--duration-hover) var(--ease-out),gap var(--duration-hover) var(--ease-out)}
+.btn .chip{position:relative;display:grid;place-items:center;width:var(--btn-chip-m);height:var(--btn-chip-m);flex:none;border-radius:var(--chip-radius);background:var(--ember-600);color:var(--white);overflow:hidden}
+.btn .chip .i{grid-area:1/1;transition:transform var(--duration-hover) var(--ease-out)}
+.btn .chip .i + .i{transform:translateX(-160%)}
+.btn-l{min-height:var(--btn-h-l)}
+.btn-l .chip{width:var(--btn-chip-l);height:var(--btn-chip-l)}
+.btn--cream{background:var(--cream-100)}
+.btn--ember{background:var(--ember-600);color:var(--white)}
+.btn--ember .chip{background:var(--white);color:var(--ember-600)}
+.btn--forest{background:var(--forest-700);color:var(--white);justify-content:center;gap:var(--space-2);padding:0 var(--space-5)}
+.btn--icon{justify-content:center;gap:var(--space-2);padding:0 var(--space-5)}
+.btn-block{width:100%}
+@media (hover:hover){
+  .btn:hover .chip .i:first-child{transform:translateX(160%)}
+  .btn:hover .chip .i + .i{transform:none}
+  .btn:has(.chip):hover::before{transform:none}
+  .btn:has(.chip):hover{padding-left:calc(var(--space-5) + var(--shift-hover));gap:calc(var(--space-4) - var(--shift-hover))}
+  .btn--ember:hover{background:var(--ember-700)}
+  .btn--forest:hover{background:var(--forest-500)}
+}
+.btn:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.btn:active,.topt:active{transform:none}.btn .chip .i{transition:none}}
+
+/* Standalone text link: 48 hit area, underline */
+.lnk{display:inline-flex;align-items:center;gap:var(--space-2);min-height:48px;color:var(--forest-700);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:var(--space-1)}
+.on-dark .lnk{color:var(--cream-100)}
+.inl{color:var(--forest-700);font-weight:600;text-decoration:underline;text-underline-offset:var(--space-1)}
+
+/* ---------- SectionHeader (§6.4.2) ---------- */
+.sec{scroll-margin-top:var(--space-4)}
+@media (min-width:1024px){.sec{scroll-margin-top:calc(var(--nav-top) + var(--nav-h) + var(--space-4))}}
+.sh{display:grid;gap:var(--space-4);margin-bottom:var(--space-12)}
+.sh-a{display:grid;gap:var(--space-4);justify-items:start}
+.sh-b{display:grid;gap:var(--space-6);justify-items:start}
+@media (min-width:1024px){
+  .sh{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gutter);align-items:end;margin-bottom:var(--space-16)}
+  .sh-a{grid-column:1 / 7}
+  .sh-b{grid-column:8 / 13}
+  .sh--c{grid-template-columns:none;justify-items:center;text-align:center}
+  .sh--c .sh-a,.sh--c .sh-b{grid-column:auto;justify-items:center;max-width:670px}
+}
+.sh--c{justify-items:center;text-align:center}
+.sh--c .sh-a,.sh--c .sh-b{justify-items:center}
+
+/* main column: one gap between every section (§6.2.4) */
+main{display:flex;flex-direction:column;gap:var(--section-space)}
+
+/* ---------- PhotoSlot (§6.4.5) ---------- */
+.photo{position:relative;margin:0;overflow:hidden;border-radius:var(--radius-card);background:var(--cream-200);aspect-ratio:var(--ar,4 / 3)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .demo-tag{position:absolute;top:var(--space-3);right:var(--space-3);z-index:2}
+.photo-missing{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-2);padding:var(--space-6) var(--space-5);text-align:center;color:var(--ink-500);font-size:var(--text-small-size);line-height:var(--text-small-lh)}
+.photo-missing .i{color:var(--stone-500);width:var(--icon-md);height:var(--icon-md)}
+.photo-missing b{font-weight:600;color:var(--ink-700)}
+.photo-missing code{font:500 var(--text-caption-size)/var(--text-caption-lh) ui-monospace,Menlo,monospace;color:var(--ink-500)}
+.photo.is-missing img{display:none}
+.photo.is-missing .photo-missing{display:flex}
+.fig{margin:0;display:grid;gap:var(--space-3)}
+.fig figcaption{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+.on-dark .fig figcaption{color:var(--forest-100)}
+
+/* ======================================================================
+   S1 FloatingNav (§6.6 S1)
+   ====================================================================== */
+.fnav{position:absolute;top:var(--nav-top);left:calc(var(--hero-inset) + var(--space-2));right:calc(var(--hero-inset) + var(--space-2));z-index:var(--z-nav)}
+.pill{display:flex;align-items:center;gap:var(--space-4);height:var(--nav-h);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-3);background:var(--white);border:var(--line);border-radius:var(--radius-md)}
+.wordmark{font-family:var(--font-display);font-weight:400;font-optical-sizing:auto;font-size:var(--text-h3-size);line-height:1;letter-spacing:var(--tracking-h3);color:var(--ink-900);text-decoration:none;white-space:nowrap;margin-right:auto;display:inline-flex;align-items:center;min-height:48px}
+@media (min-width:1024px){.wordmark{font-size:var(--text-lede-size)}}
+.logo{display:block;width:auto;height:48px}
+.wordmark:has(.logo){min-height:48px;align-items:center}
+.nav-links{display:flex;align-items:center;gap:var(--space-6);list-style:none}
+.nav-links>li>a{display:inline-flex;align-items:center;min-height:48px;font:500 var(--text-small-size)/var(--text-small-lh) var(--font-body);color:var(--ink-900);text-decoration:none;white-space:nowrap}
+.nav-links>li>a,.fnavg a{position:relative;overflow:hidden;padding-left:var(--space-3);margin-left:calc(var(--space-1) * -1)}
+.nav-links>li>a::before,.fnavg a::before{content:"";position:absolute;left:0;top:50%;width:var(--mark-hover);height:var(--mark-hover);margin-top:calc(var(--mark-hover) / -2);border-radius:1px;background:var(--ember-600)}
+.nav-links>li>a::before,.fnavg a::before,.nav-links>li>a>span,.fnavg a>span{display:inline-block;transform:translateX(calc(var(--shift-reveal-s) * -1));transition:transform var(--duration-hover) var(--ease-out)}
+.fnavg a::before{background:var(--cream-100)}
+@media (hover:hover){.nav-links>li>a:hover::before,.fnavg a:hover::before,.nav-links>li>a:hover>span,.fnavg a:hover>span{transform:none}}
+.nav-links>li>a:focus-visible::before,.fnavg a:focus-visible::before,.nav-links>li>a:focus-visible>span,.fnavg a:focus-visible>span{transform:none}
+.nav-call{display:inline-flex;align-items:center;gap:var(--space-2);min-height:48px;padding:0 var(--space-2);color:var(--forest-700);font:600 var(--text-small-size)/var(--text-small-lh) var(--font-body);text-decoration:none;white-space:nowrap}
+.menu-btn{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:var(--radius-md);background:transparent;color:var(--ink-900);cursor:pointer}
+.menu-btn[aria-expanded="true"]{background:var(--cream-100)}
+@media (hover:hover){.menu-btn:hover{background:var(--cream-100)}}
+.menu-panel{margin-top:var(--space-2);background:var(--white);border:var(--line);border-radius:var(--radius-md);padding:0 var(--space-5);max-height:calc(100dvh - var(--nav-top) - var(--nav-h) - var(--space-6));overflow:auto;overscroll-behavior:contain}
+.menu-panel[hidden]{display:none}
+.menu-panel ul{list-style:none}
+.nl-wide,.nav-cta,.nav-call{display:none}
+@media (min-width:1024px){
+  .fnav{position:fixed;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2 * var(--grid-margin))}
+  .pill{gap:var(--space-6)}
+  .nav-cta,.nav-call{display:inline-flex}
+}
+@media (min-width:1280px){
+  .nl-wide{display:flex}
+  .menu-btn,.menu-panel{display:none !important}
+}
+
+/* ======================================================================
+   01 Hero + HeroBookingCard (§6.6.01) · 00 HeroTrustStrip (D2)
+   ====================================================================== */
+.hero-panel{position:relative;margin:var(--hero-inset);border-radius:var(--radius-panel);overflow:hidden;background:var(--photo-dusk);isolation:isolate}
+.hero .wrap{width:min(100% - 2 * (var(--grid-margin) - var(--hero-inset)), var(--container-max))}
+.hero-photo{position:absolute;inset:0 0 auto 0;aspect-ratio:3 / 4;z-index:0;margin:0;border-radius:0;background:transparent}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero-scrim{position:absolute;inset:0;z-index:1;background:var(--scrim-photo)}
+.hero-tags{position:absolute;z-index:3;top:calc(var(--nav-top) + var(--nav-h) - var(--hero-inset) + var(--space-1));right:var(--space-3);display:flex;align-items:center;gap:var(--space-2)}
+.hero-note{display:none;color:var(--white);font:500 var(--text-caption-size)/var(--text-caption-lh) var(--font-body)}
+.hero-panel.is-missing .hero-note{display:inline}
+.hero-panel.is-missing .hero-photo img{display:none}
+.hero-main{position:relative;z-index:2;display:grid;gap:var(--space-6);padding-top:calc(var(--nav-top) + var(--nav-h) + var(--space-6) - var(--hero-inset));padding-bottom:var(--space-8)}
+.hero h1{color:var(--white)}
+@media (min-width:1024px){
+  .hero-panel{min-height:calc(100svh - 2 * var(--hero-inset));display:flex;flex-direction:column}
+  .hero-photo{inset:0;aspect-ratio:auto}
+  .hero-photo img{object-position:50% 50%}
+  .hero-tags{right:calc(var(--grid-margin) - var(--hero-inset))}
+  .hero-main{flex:1;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gutter);align-items:center;
+    padding-top:calc(var(--nav-top) + var(--nav-h) + var(--space-8) - var(--hero-inset));padding-bottom:var(--space-10)}
+  .hero-copy{grid-column:1 / 8;align-self:end;display:grid;justify-items:start;gap:var(--space-8);padding-right:var(--space-5)}
+  .hbc{grid-column:8 / 13;align-self:end}
+}
+
+@media (max-width:1023.98px){
+  .hero-panel{display:grid;grid-template-columns:var(--space-3) minmax(0,1fr) var(--space-3);grid-template-rows:auto clamp(var(--space-16), calc(100svh - 660px), 152px) var(--space-16) auto auto;
+    background:transparent;overflow:visible;border-radius:0}
+  .hero-main{display:contents}
+  .hero-photo,.hero-scrim{position:relative;inset:auto;grid-column:1 / -1;grid-row:1 / 4;aspect-ratio:auto;border-radius:var(--radius-panel);overflow:hidden}
+  .hero-photo{background:var(--photo-dusk)}
+  .hero-photo img{position:absolute;inset:0;object-position:50% 92%}
+  .hero-copy{display:contents}
+  .hero h1{grid-column:2;grid-row:1;position:relative;z-index:2;padding-top:calc(var(--nav-top) + var(--nav-h) + var(--space-6) - var(--hero-inset))}
+  .hero-cta{grid-column:2;grid-row:2;align-self:start;justify-self:start;position:relative;z-index:2;margin-top:var(--space-2)}
+  .hbc{grid-column:2;grid-row:3 / 5;position:relative;z-index:2}
+  .hts{grid-column:2;grid-row:5;background:transparent;border-top:0}
+  .hts .wrap{width:auto}
+  .hts-in{color:var(--ink-700);padding:var(--space-5) 0 0}
+  .hts-in .i{color:var(--forest-700)}
+}
+/* HeroTrustStrip */
+.hts{position:relative;z-index:2;background:var(--scrim-band);border-top:var(--line-inverse)}
+.hts-in{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--space-8);row-gap:var(--space-2);padding:var(--space-5) 0;color:var(--white);font:500 var(--text-small-size)/var(--text-small-lh) var(--font-body)}
+.hts-lead{display:inline-flex;align-items:center;gap:var(--space-2)}
+.hts-list{display:none;list-style:none;flex-wrap:wrap;column-gap:var(--space-6);row-gap:var(--space-2)}
+.hts-list li{white-space:nowrap}
+@media (min-width:768px){.hts-list{display:flex}}
+@media (min-width:1024px){.hts-in{padding:var(--space-6) 0;flex-wrap:nowrap}.hts-lead{flex:none}}
+
+/* HeroBookingCard (anatomy + behaviour from §2.1 / §2.2, restyled) */
+.hbc{background:var(--surface-card);border-radius:var(--radius-card);padding:var(--card-pad);color:var(--ink-700)}
+.triage-q{margin-bottom:var(--space-4)}
+.triage-opts{display:grid;gap:var(--space-2)}
+.topt{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:64px;padding:var(--space-2) var(--space-4);background:var(--white);
+  border:var(--border-input);border-radius:var(--radius-md);text-align:left;cursor:pointer;color:var(--ink-900);
+  transition:border-color var(--duration-fast) var(--ease-out),background-color var(--duration-fast) var(--ease-out),transform var(--duration-fast) var(--ease-out)}
+.topt-txt{display:flex;flex-direction:column;gap:var(--space-1);flex:1;min-width:0}
+.topt-l{font:500 16px/1.2 var(--font-body);color:var(--ink-900)}
+.topt-s{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+.topt .dot{width:var(--space-3);height:var(--space-3);border-radius:var(--radius-full);background:var(--ember-600);flex:none}
+.topt-ic{display:grid;place-items:center;width:var(--icon-md);height:var(--icon-md);flex:none}
+.topt-no .topt-ic{color:var(--forest-700)}
+.topt .i{color:var(--stone-500);transition:transform var(--duration-fast) var(--ease-out)}
+.topt-yes .i{color:var(--ember-700)}
+@media (hover:hover){.topt-yes:hover{border-color:var(--ember-700)}.topt-no:hover{border-color:var(--forest-700)}}
+.topt:active{transform:scale(.98)}
+.callpanel{margin-top:var(--space-3);padding:var(--space-4);background:var(--ember-100);border-radius:var(--radius-md);display:grid;gap:var(--space-3)}
+.callpanel[hidden]{display:none}
+.callpanel .btn{flex-wrap:wrap;row-gap:var(--space-1)}
+.callpanel p{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-700)}
+.gas{margin-top:var(--space-2)}
+.gas summary{display:flex;align-items:center;gap:var(--space-2);min-height:48px;list-style:none;cursor:pointer;color:var(--ember-700);font:600 var(--text-small-size)/var(--text-small-lh) var(--font-body)}
+.gas summary::-webkit-details-marker{display:none}
+.gas summary .chev{margin-left:auto;color:var(--ink-500);transition:transform var(--duration-fast) var(--ease-out)}
+.gas[open] summary .chev{transform:rotate(180deg)}
+.gas-body{padding:var(--space-4);border-radius:var(--radius-md);background:var(--cream-100);font-size:var(--text-small-size);line-height:var(--text-small-lh)}
+.gas-body h3{margin:0 0 var(--space-2);font:600 var(--text-body-size)/var(--text-body-lh) var(--font-body);color:var(--ink-900)}
+.gas-body ol{padding-left:var(--space-6);display:grid;gap:var(--space-2)}
+.gas-body p{margin-top:var(--space-3)}
+.gas-body a{color:var(--forest-700);font-weight:600}
+.gas-body .lnk{min-height:48px}
+/* Q34 (b), Enva 2026-12-05: on desktop the card shows only the triage until "No" or any Request-a-visit link opens the form. JS adds the class, so with JS off the form shows. */
+.bform{display:grid;gap:var(--space-4)}
+.bform fieldset{border:0;margin:0;padding:0;min-width:0}
+.form-top{display:grid;gap:var(--space-1)}
+.form-h{font-family:var(--font-display);font-weight:400;font-optical-sizing:auto;font-size:var(--text-h3-size);line-height:var(--text-h3-lh);letter-spacing:var(--tracking-h3);color:var(--ink-900)}
+.form-sub{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+.bform .fs{display:grid;gap:0}
+.lbl--s{color:var(--ink-500)}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
+@media (min-width:1280px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.chip-opt{position:relative;display:flex}
+.chip-opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip-opt span{flex:1;display:flex;align-items:center;gap:var(--space-2);min-height:56px;padding:var(--space-2) var(--space-3);border:var(--border-input);border-radius:var(--radius-sm);background:var(--white);
+  font:500 var(--text-small-size)/1.2 var(--font-body);color:var(--ink-900);transition:border-color var(--duration-fast) var(--ease-out),background-color var(--duration-fast) var(--ease-out)}
+.chip-opt .i{color:var(--ink-500);flex:none;transition:color var(--duration-fast) var(--ease-out)}
+@media (hover:hover){.chip-opt:hover input:not(:checked)+span{border-color:var(--forest-700)}}
+.chip-opt input:checked+span{border-color:var(--forest-700);background:var(--forest-100);color:var(--forest-900);outline:1px solid var(--forest-700);outline-offset:-2px}
+.chip-opt input:checked+span .i{color:var(--forest-700)}
+.chip-opt input:focus-visible+span{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.fs[aria-invalid="true"] .chip-opt span{border-color:var(--error)}
+.fields{display:grid;gap:var(--space-4)}
+@media (min-width:1024px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.f-name{grid-column:1 / -1}}
+.form-end{display:grid;gap:var(--space-3)}
+.form-alt{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500);text-align:center}
+.form-alt .lnk{color:var(--forest-700);font-weight:600}
+.lbl{display:block;font:500 var(--text-small-size)/var(--text-small-lh) var(--font-body);color:var(--ink-700);margin:0 0 var(--space-2);padding:0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-1);padding:var(--space-1);background:var(--white);border:var(--border-input);border-radius:var(--radius-md)}
+.seg--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg label{position:relative;display:flex}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--space-1);border-radius:var(--radius-sm);
+  font:500 var(--text-small-size)/1.2 var(--font-body);color:var(--ink-700);text-align:center;transition:background-color var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out)}
+@media (min-width:1024px){.seg span{font-size:16px}}
+@media (hover:hover){.seg label:hover input:not(:checked)+span{background:var(--cream-100);color:var(--ink-900)}}
+.seg input:checked+span{background:var(--forest-100);color:var(--forest-900);outline:1px solid var(--forest-700);outline-offset:-1px}
+.seg input:focus-visible+span{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.inp{width:100%;height:56px;padding:0 var(--space-4);background:var(--white);border:var(--border-input);border-radius:var(--radius-sm);font-size:16px;color:var(--ink-900);
+  transition:border-color var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out)}
+select.inp{appearance:none;-webkit-appearance:none;padding-right:var(--space-10);background-image:none}
+.sel{position:relative}
+.sel .i{position:absolute;right:var(--space-4);top:var(--space-4);pointer-events:none;color:var(--ink-500)}
+@media (hover:hover){.inp:hover{border-color:var(--ink-500)}}
+.inp:focus{outline:0;border-color:var(--forest-700);box-shadow:inset 0 0 0 1px var(--forest-700),0 0 0 2px var(--white),0 0 0 4px var(--forest-700)}
+.inp[aria-invalid="true"]{border-color:var(--error);outline:1px solid var(--error);outline-offset:-2px}
+.inp[aria-invalid="true"]:focus{outline:1px solid var(--error);outline-offset:-2px;box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--forest-700)}
+.help{margin-top:var(--space-2);font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+.err{margin-top:var(--space-2);font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--error);font-weight:500}
+.err[hidden]{display:none}
+.row2{display:grid;gap:var(--space-4)}
+@media (min-width:1024px){.row2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bform .btn-block{margin-top:var(--space-1)}
+.consent{font-size:var(--text-caption-size);line-height:var(--text-caption-lh);color:var(--ink-500);text-align:center}
+.proto{padding:var(--space-4);border-radius:var(--radius-md);background:var(--forest-100);color:var(--ink-900);font-size:var(--text-small-size);line-height:var(--text-small-lh);display:grid;grid-template-columns:auto 1fr;gap:var(--space-3);align-items:start}
+.proto>div{display:grid;gap:var(--space-2)}
+.proto>.i{color:var(--forest-700)}
+.proto:focus{outline:0}
+.proto[hidden]{display:none}
+.proto strong{font:600 var(--text-body-size)/var(--text-body-lh) var(--font-body);color:var(--forest-700)}
+.proto a{color:var(--forest-700);font-weight:600}
+
+/* ---------- PriceValue (§5.4, kept verbatim) ---------- */
+.pval{display:inline-flex;align-items:baseline;gap:var(--space-1);white-space:nowrap}
+.pval-amt{font:700 var(--text-price-size)/var(--text-price-lh) var(--font-body);font-variant-numeric:tabular-nums;color:var(--ember-600)}
+.pval-u{font:500 16px/1.2 var(--font-body);color:var(--ink-500)}
+.pval-from{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500);margin-right:var(--space-2)}
+.pval-ph{display:inline-flex;align-items:center;flex:none;min-height:var(--text-price-lh);padding:0 var(--space-3);border:1px dashed var(--stone-500);border-radius:var(--radius-sm);
+  font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500);white-space:nowrap}
+
+/* ======================================================================
+   02 Price Book (§6.6.02)
+   ====================================================================== */
+.pcards{list-style:none;display:grid;gap:var(--space-4)}
+.pcard{display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-8);background:var(--surface-card);border-radius:var(--radius-card);padding:var(--card-pad)}
+.pcard-top{display:grid;gap:var(--space-6);justify-items:start}
+.pcard-top .i{color:var(--forest-700)}
+.pcard-bot{display:grid;gap:var(--space-2);justify-items:start}
+.pcard-bot .btn{margin-top:var(--space-4)}
+.pcard-note{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+.pfin-s{font:600 var(--text-body-size)/var(--text-body-lh) var(--font-body);color:var(--ink-900)}
+.pfin-t{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-700)}
+.sec-note{margin-top:var(--space-6);font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+@media (min-width:1024px){
+  .pcards{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gutter)}
+  .pcard{min-height:400px}
+}
+
+/* ======================================================================
+   03 Numbered services (§6.6.03)
+   ====================================================================== */
+.svc-list{list-style:none;display:grid;gap:var(--space-4)}
+.svc{display:grid;gap:var(--space-4);padding:var(--card-pad);background:var(--surface-card);border:var(--line);border-radius:var(--radius-card)}
+.svc .photo{order:-1;--ar:16 / 9}
+.svc-head{display:flex;align-items:center;gap:var(--space-4)}
+.svc-n{font-family:var(--font-display);font-weight:400;font-size:var(--text-h3-size);line-height:var(--text-h3-lh);color:var(--ink-500);font-variant-numeric:tabular-nums}
+.svc-head .i{color:var(--forest-700)}
+.svc-body{display:grid;gap:var(--space-4);justify-items:start}
+.svc-acts{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--space-6);row-gap:var(--space-2);margin-top:var(--space-2)}
+.sec-more{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--space-6);margin-top:var(--space-6)}
+@media (min-width:1024px){
+  .svc{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gutter);align-items:start;padding:var(--space-8)}
+  .svc .photo{order:0;grid-column:10 / 13;--ar:4 / 3}
+  .svc-n{grid-column:1 / 2}
+  .svc-t{grid-column:2 / 5;display:grid;gap:var(--space-4);justify-items:start}
+  .svc-body{grid-column:5 / 10;padding-right:var(--space-10)}
+  .svc-head{display:contents}
+}
+@media (max-width:1023.98px){.svc-t{display:flex;align-items:center;gap:var(--space-3)}}
+
+/* ======================================================================
+   04 Service areas (§6.6.04 + content note §04)
+   ====================================================================== */
+.areas{display:grid;gap:var(--space-10);justify-items:center;text-align:center}
+.areas .sh{margin:0}
+.astatus{display:grid;gap:var(--space-2);font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+/* Town picker + live map (§6.20): pick a town, the map shows it */
+.amap{display:grid;gap:var(--space-6);width:100%;text-align:left}
+.amap-view{display:grid;gap:var(--space-4);align-content:start}
+.amap-frame{position:relative;overflow:hidden;border:var(--line);border-radius:var(--radius-card);background:var(--cream-200);aspect-ratio:4 / 3}
+.amap-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.amap-off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:var(--space-2);padding:var(--space-6);text-align:center;color:var(--ink-500);font-size:var(--text-small-size)}
+.amap-off .i{color:var(--stone-500);width:var(--icon-md);height:var(--icon-md)}
+.amap-cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-6)}
+.amap-g{font:500 var(--text-caption-size)/var(--text-caption-lh) var(--font-body);letter-spacing:var(--tracking-caption);text-transform:uppercase;color:var(--ink-500)}
+.amap-t{font-family:var(--font-display);font-weight:400;font-size:var(--text-h3-size);line-height:var(--text-h3-lh);color:var(--ink-900)}
+.amap-towns{display:grid;gap:var(--space-6);align-content:start}
+.agroup{display:grid;gap:var(--space-3)}
+.agroup h3{font:500 var(--text-caption-size)/var(--text-caption-lh) var(--font-body);letter-spacing:var(--tracking-caption);text-transform:uppercase;color:var(--ink-500)}
+.atowns{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
+.atown{display:flex;align-items:center;gap:var(--space-2);width:100%;min-height:48px;padding:0 var(--space-3);background:var(--white);border:var(--line);border-radius:var(--radius-md);
+  color:var(--ink-900);font:500 var(--text-body-size,16px)/1.2 var(--font-body);text-align:left;cursor:pointer;
+  transition:background-color var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out)}
+.atown .i{flex:none;color:var(--ember-600);transition:color var(--duration-fast) var(--ease-out)}
+.atown:hover{border-color:var(--forest-700)}
+.atown:focus-visible{outline:2px solid var(--forest-700);outline-offset:2px}
+.atown[aria-pressed="true"]{background:var(--forest-700);border-color:var(--forest-700);color:var(--white)}
+.atown[aria-pressed="true"] .i{color:var(--cream-100)}
+.agroup-more{display:flex;justify-content:center}
+@media (min-width:1024px){
+  .amap{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gutter);align-items:stretch}
+  .amap-towns{grid-column:1 / 6}
+  .amap-view{grid-column:6 / 13;grid-template-rows:1fr auto}
+  .amap-frame{aspect-ratio:auto;min-height:440px}
+}
+@media (max-width:1023.98px){.amap-view{order:-1}}
+
+/* ======================================================================
+   05 Family story · solo founder (D1) · the one dark band
+   ====================================================================== */
+.story{background:var(--forest-900);color:var(--cream-100);padding-block:var(--section-space)}
+.story .h2{color:var(--cream-100)}
+.story .lede{color:var(--cream-100)}
+.story-grid{display:grid;gap:var(--space-10)}
+.quote{margin:0;display:grid;gap:var(--space-4)}
+.quote blockquote{margin:0}
+.quote p{font-family:var(--font-display);font-weight:400;font-optical-sizing:auto;font-size:var(--text-h3-size);line-height:var(--text-h3-lh);letter-spacing:var(--tracking-h3);color:var(--cream-100);text-wrap:pretty}
+.quote figcaption{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--forest-100)}
+.story-founder .photo{--ar:4 / 5}
+.story-van .photo{--ar:3 / 2}
+.story-team .photo{--ar:16 / 9}
+.story-mark{display:grid;gap:var(--space-6);align-items:center;background:var(--cream-100);color:var(--ink-900);border-radius:var(--radius-card);padding:var(--card-pad)}
+.story-mark img{width:128px;height:auto}
+.story-mark .eb{color:var(--ink-500)}
+.story-mark .eb::before{background:var(--ember-600)}
+.story-mark-t{font:500 var(--text-lede-size)/var(--text-lede-lh) var(--font-body);color:var(--ink-900);margin:var(--space-3) 0 var(--space-4);max-width:52ch}
+.story-mark .lnk{color:var(--ink-900)}
+.story-mark :focus-visible{outline:var(--focus-ring)}
+@media (min-width:768px){.story-mark{grid-template-columns:auto 1fr;gap:var(--space-10)} .story-mark img{width:176px}}
+@media (min-width:1024px){.story-mark{grid-column:1 / 13}}
+.story-team-l{font:500 var(--text-lede-size)/var(--text-lede-lh) var(--font-body);color:var(--cream-100);margin-bottom:var(--space-6)}
+.stats{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-4);row-gap:var(--space-8)}
+.stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:var(--space-2);padding-left:var(--space-6);border-left:var(--line-inverse)}
+.stats dd{margin:0;font-family:var(--font-display);font-weight:400;font-variation-settings:var(--serif-axes);font-size:var(--text-h2-size);line-height:var(--text-h2-lh);letter-spacing:var(--tracking-display);font-variant-numeric:lining-nums tabular-nums;color:var(--cream-100)}
+.stats dt{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--forest-100)}
+.story-right{display:grid;gap:var(--space-10);align-content:start}
+@media (min-width:1024px){
+  .story-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gutter);row-gap:var(--space-16)}
+  .story-founder{grid-column:1 / 6}
+  .story-right{grid-column:7 / 13;gap:var(--space-12)}
+  .stats{grid-column:1 / 13;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--grid-gutter)}
+  .stats dt{font-size:var(--text-body-size);line-height:var(--text-body-lh)}
+  .story-team{grid-column:1 / 13}
+}
+
+/* ======================================================================
+   06 Comfy Club (§6.6.06): one plan, image inset on one side
+   ====================================================================== */
+.cpanel{background:var(--surface-card);border-radius:var(--radius-panel);padding:var(--space-2);display:grid;gap:var(--space-2)}
+.cpanel .photo{--ar:4 / 3;border-radius:var(--radius-lg)}
+.cbody{padding:var(--space-5) var(--space-3) var(--space-6);display:grid;gap:var(--space-6);align-content:start}
+.cbody .sh{margin:0;grid-template-columns:none}
+.cbody .sh-a,.cbody .sh-b{grid-column:auto}
+.cplan{display:grid;gap:var(--space-4);padding-top:var(--space-6);border-top:var(--line)}
+.cplan-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-2) var(--space-4)}
+.cplan-note{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+.bill{border:0;margin:0;padding:0;min-width:0;display:grid;gap:var(--space-2)}
+.bill legend{padding:0;margin-bottom:var(--space-2)}
+.checks{list-style:none;display:grid;gap:var(--space-3)}
+.checks li{display:flex;gap:var(--space-3);font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-700)}
+.checks .i{color:var(--forest-700);margin-top:0}
+.cfine{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500);display:grid;gap:var(--space-1)}
+.cfine .lnk{min-height:48px}
+@media (min-width:1024px){
+  .cpanel{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gutter)}
+  .cpanel .photo{grid-column:1 / 7;aspect-ratio:auto;height:100%;min-height:560px;border-radius:var(--radius-xl)}
+  .cbody{grid-column:7 / 13;padding:var(--space-12) var(--space-12) var(--space-12) var(--space-5)}
+  .checks{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--grid-gutter)}
+  .bill{max-width:325px}
+}
+
+/* ======================================================================
+   07 Reviews (§6.6.07): sources + photo cards, no carousel
+   ====================================================================== */
+.trust{display:grid;gap:var(--space-10)}
+.trust-l,.trust-r{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;min-width:0}
+.trust-l{gap:var(--space-8)}
+.trust-l .sh-a{grid-column:auto;max-width:520px}
+/* scoreboard: one card, three platforms */
+.score{background:var(--surface-card);border-radius:var(--radius-card);padding:var(--space-2) var(--card-pad) var(--card-pad)}
+.score-list{list-style:none}
+.score-row{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) 20px;grid-template-areas:"ic who go" "ic val go";column-gap:var(--space-4);row-gap:var(--space-3);align-items:start;padding:var(--space-5) 0;border-bottom:var(--line)}
+.score-row .ic-sq{grid-area:ic}
+.score-who{grid-area:who;display:grid;gap:var(--space-1)}
+.score-val{grid-area:val;display:grid;gap:var(--space-2);justify-items:start}
+.score-go{grid-area:go;align-self:center;width:20px;height:20px;color:var(--ink-500);transition:transform var(--duration-hover) var(--ease-out),color var(--duration-hover) var(--ease-out)}
+.score-name{font:600 var(--text-body-size)/var(--text-body-lh) var(--font-body);color:var(--ink-900)}
+.score-a{color:inherit;text-decoration:none}
+.score-a::after{content:"";position:absolute;inset:0;border-radius:var(--radius-sm)}
+.score-a:focus-visible{outline:0}
+.score-a:focus-visible::after{outline:2px solid var(--forest-700);outline-offset:2px}
+@media (hover:hover){.score-row:hover .score-go{color:var(--forest-700);transform:translate(2px,-2px)}.score-row:hover .ic-sq{background:var(--forest-700);color:var(--white)}.score-row:hover .score-name{text-decoration:underline;text-underline-offset:var(--space-1)}}
+.score-meta{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+.score .rv-rating{display:flex;align-items:baseline;gap:var(--space-2)}
+.rv-val{font:700 var(--text-price-size)/var(--text-price-lh) var(--font-body);color:var(--ink-900);font-variant-numeric:tabular-nums}
+.rv-scale{font-size:var(--text-small-size);color:var(--ink-500)}
+.rv-acc{font-size:var(--text-small-size);line-height:var(--text-small-lh);font-weight:600;color:var(--ink-900)}
+.score-note{display:flex;gap:var(--space-2);align-items:flex-start;margin-top:var(--space-5);font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+.score-note .i{width:18px;height:18px;color:var(--forest-700);margin-top:1px}
+@media (min-width:640px){
+  .score-row{grid-template-columns:40px minmax(0,1fr) auto 20px;grid-template-areas:"ic who val go";align-items:center}
+  .score-val{justify-items:end;text-align:right}
+}
+.stars{position:relative;width:116px;height:20px}
+.stars span{position:absolute;top:0;left:0;bottom:0;display:flex;gap:var(--space-1);overflow:hidden}
+.stars .s-empty{color:var(--stone-500)}
+.stars .s-empty svg{fill:none;stroke:currentColor;stroke-width:1.5}
+.stars .s-full{color:var(--forest-700);width:var(--fill)}
+.stars .s-full svg{fill:currentColor;stroke:currentColor;stroke-width:1.5}
+.stars svg{width:20px;height:20px;flex:none;stroke-linejoin:round}
+/* testimonials: one lead on logo navy, two beside */
+.tq-grid{list-style:none;display:grid;gap:var(--space-4)}
+.tq{display:flex;flex-direction:column;gap:var(--space-5);background:var(--surface-card);border-radius:var(--radius-card);padding:var(--card-pad);color:var(--ink-700)}
+.tq-mark{width:32px;height:32px;color:var(--ember-600)}
+.tq-q{margin:0;font-size:var(--text-body-size);line-height:var(--text-body-lh);color:var(--ink-900)}
+.tq-by{display:flex;align-items:center;gap:var(--space-3);margin-top:auto;padding-top:var(--space-5);border-top:var(--line)}
+.tq .photo{--ar:1 / 1;flex:none;width:48px;height:48px;border-radius:var(--radius-full)}
+.tq .photo-missing{padding:0}
+.tq .photo-missing b{display:none}
+.tq-who{display:grid;gap:2px;min-width:0}
+.tm-name{font-weight:600;color:var(--ink-900)}
+.tm-role{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--space-1);font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+.tq-plat{display:inline-flex;align-items:center;gap:var(--space-1)}
+.tq-plat .i{width:14px;height:14px}
+.tq-link{align-self:flex-start}
+.tq--lead{background:var(--navy-900);color:var(--cream-100);padding:var(--space-8) var(--card-pad)}
+.tq--lead .tq-mark{width:48px;height:48px;color:var(--teal-400)}
+.tq--lead .tq-q{font-family:var(--font-display);font-weight:400;font-optical-sizing:auto;font-size:var(--text-h3-size);line-height:var(--text-h3-lh);letter-spacing:var(--tracking-h3);color:var(--white)}
+.tq--lead .tq-by{border-top-color:rgba(247,245,239,.2)}
+.tq--lead .photo{width:64px;height:64px}
+.tq--lead .tm-name{color:var(--white)}
+.tq--lead .tm-role{color:var(--cream-200)}
+.tq--lead .lnk{color:var(--cream-100)}
+@media (min-width:768px){
+  .tq-grid{grid-template-columns:1fr 1fr}
+  .tq--lead{grid-column:1 / -1}
+}
+@media (min-width:1024px){
+  .trust{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gutter);align-items:start}
+  .trust-l{grid-column:1 / 6}
+  .trust-r{grid-column:6 / 13}
+  .tq--lead{padding:var(--space-12) var(--space-10)}
+}
+@media (min-width:1280px){.trust-r{grid-column:7 / 13}}
+/* sticky only when the whole left column fits under the nav */
+@media (min-width:1280px) and (min-height:860px){.trust-l{position:sticky;top:calc(var(--nav-top) + var(--nav-h) + var(--space-8))}}
+
+/* ======================================================================
+   08 Before / after (§5.10 behaviour kept exactly; restyled)
+   ====================================================================== */
+.ba-grid{display:grid;gap:var(--space-8)}
+.ba{margin:0;display:grid;gap:var(--space-3)}
+.ba-frame{position:relative;aspect-ratio:3 / 2;border-radius:var(--radius-card);overflow:hidden;touch-action:pan-y;background:var(--cream-200);--pos:50%}
+.ba-frame .photo{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+.ba-frame .photo-missing{padding-bottom:var(--space-16)}
+.ba-after-l{clip-path:inset(0 0 0 var(--pos));background:var(--stone-100)}
+.ba-before-l .photo-missing{align-items:flex-start;padding-left:var(--space-6);text-align:left}
+.ba-after-l .photo-missing{align-items:flex-end;padding-right:var(--space-6);text-align:right}
+.ba-range{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;background:transparent;touch-action:pan-y}
+.ba-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:2px;height:1000px}
+.ba-range::-moz-range-thumb{width:2px;height:1000px;border:0}
+.ba-range:focus-visible{outline:none}
+.no-js .ba-range,.no-js .ba-line,.no-js .ba-handle{display:none}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);z-index:2;width:2px;margin-left:-1px;background:var(--white);pointer-events:none}
+.ba-handle{position:absolute;top:50%;left:var(--pos);z-index:2;display:grid;place-items:center;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:var(--radius-full);background:var(--white);border:2px solid var(--forest-700);color:var(--forest-700);pointer-events:none}
+.ba-range:focus-visible ~ .ba-handle{box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--forest-700)}
+.ba-chip{position:absolute;top:var(--space-3);z-index:2;padding:var(--space-1) var(--space-2);background:var(--white);border-radius:var(--radius-xs);font:500 var(--text-caption-size)/var(--text-caption-lh) var(--font-body);letter-spacing:var(--tracking-caption);text-transform:uppercase;color:var(--ink-900);pointer-events:none}
+.ba-chip--b{left:var(--space-3)}
+.ba-chip--a{right:var(--space-3)}
+.ba-frame > .demo-tag{position:absolute;left:var(--space-3);bottom:var(--space-3);z-index:2;pointer-events:none}
+.ba-frame .photo .demo-tag{display:none}
+.ba figcaption{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+.ba-panel{display:grid;gap:var(--space-5);align-content:start}
+.ba-dtag{justify-self:start}
+.ba-panel dl{margin:0;display:grid;gap:var(--space-5)}
+.ba-panel dt{font:500 var(--text-small-size)/var(--text-small-lh) var(--font-body);color:var(--ink-500)}
+.ba-panel dd{margin:var(--space-1) 0 0;color:var(--ink-900)}
+@media (min-width:1024px){
+  .ba-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gutter);align-items:start}
+  .ba{grid-column:1 / 9}
+  .ba-panel{grid-column:10 / 13}
+}
+
+/* ======================================================================
+   09 FAQ (§5.11 behaviour kept exactly; restyled)
+   ====================================================================== */
+.faq{display:grid;gap:var(--space-12)}
+.faq .sh{margin:0;grid-template-columns:none}
+.faq .sh-a,.faq .sh-b{grid-column:auto}
+.faq-list{border-bottom:var(--line)}
+.fq{border-top:var(--line)}
+.fq button{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);width:100%;min-height:64px;padding:var(--space-5) 0;border:0;background:transparent;text-align:left;cursor:pointer;
+  font:500 var(--text-lede-size)/var(--text-lede-lh) var(--font-body);color:var(--ink-900)}
+.fq .i{color:var(--stone-500);transition:transform var(--duration-reveal) var(--ease-out)}
+.fq button[aria-expanded="true"] .i{transform:rotate(180deg)}
+.fa{padding:0 0 var(--space-6);color:var(--ink-700);display:grid;gap:var(--space-3);max-width:68ch;opacity:1;overflow:hidden;transition:opacity var(--duration-reveal) var(--ease-out),height var(--duration-reveal) var(--ease-out)}
+.fa.is-hid{opacity:0}
+.fa[hidden]{display:none}
+.fa .src{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+@media (min-width:1024px){
+  .faq{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gutter);align-items:start}
+  .faq .sh{grid-column:1 / 5}
+  .faq-list{grid-column:6 / 13}
+  .fq button{min-height:72px}
+}
+
+/* ======================================================================
+   10 Footer panel + closing CTA + ContactBlock (§6.6.10)
+   ====================================================================== */
+.foot{margin:var(--section-space) var(--hero-inset) var(--hero-inset);border-radius:var(--radius-panel);background:var(--navy-900);color:var(--cream-100);
+  padding:var(--section-space) 0 var(--space-10)}
+.foot .wrap{width:min(100% - 2 * (var(--grid-margin) - var(--hero-inset)), var(--container-max))}
+.fcta{display:grid;justify-items:center;text-align:center;gap:var(--space-4)}
+.fcta .h2{color:var(--cream-100);max-width:670px}
+.fcta p.lede{color:var(--cream-200);text-align:center}
+.foot .eb{color:var(--teal-400)}
+.foot .eb::before{background:var(--teal-400)}
+.foot .fnavg a::before{background:var(--teal-400)}
+.fcta-acts{display:grid;gap:var(--space-3);justify-items:center;margin-top:var(--space-4);width:100%}
+.fcta-acts .btn{width:100%}
+.fdiv{border:0;border-top:var(--line-inverse);margin:var(--space-20) 0 var(--space-10)}
+.fbody{display:grid;gap:var(--space-8)}
+.fwm{font-family:var(--font-display);font-weight:400;font-size:var(--text-h3-size);line-height:var(--text-h3-lh);color:var(--cream-100)}
+.logo--foot{height:auto;width:144px}
+@media (min-width:1024px){.logo--foot{width:176px}}
+.ftag{margin-top:var(--space-2);color:var(--forest-100);font-size:var(--text-small-size);line-height:var(--text-small-lh);max-width:40ch}
+.cb{font-style:normal;display:grid;gap:var(--space-3);margin-top:var(--space-6)}
+.cb-row{display:grid;gap:var(--space-1)}
+.cb-l{font:600 var(--text-small-size)/var(--text-small-lh) var(--font-body);color:var(--forest-100)}
+.cb-v{color:var(--cream-100)}
+.cb-v.lnk{justify-self:start}
+.cb-empty{color:var(--forest-100)}
+.fnavs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8) var(--space-4)}
+.fnavg p{font:600 var(--text-small-size)/var(--text-small-lh) var(--font-body);color:var(--forest-100);margin-bottom:var(--space-2)}
+.fnavg ul{list-style:none}
+.fnavg a{display:inline-flex;align-items:center;min-height:48px;color:var(--cream-100);text-decoration:none}
+
+.social ul{list-style:none;display:flex;gap:var(--space-2);margin-top:var(--space-2)}
+.social a{display:grid;place-items:center;width:48px;height:48px;color:var(--cream-100);border-radius:var(--radius-sm)}
+.social .i{width:var(--icon-md);height:var(--icon-md)}
+.legal{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);margin-top:var(--space-10);padding-top:var(--space-6);border-top:var(--line-inverse);font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--forest-100)}
+.legal a{color:var(--forest-100);display:inline-flex;align-items:center;min-height:48px}
+.legal{align-items:center}
+@media (min-width:1024px){
+  .foot{margin-top:var(--section-space)}
+  .fcta-acts{display:flex;justify-content:center;gap:var(--space-6);width:auto}
+  .fcta-acts .btn{width:auto}
+  .fdiv{margin:var(--space-24) 0 var(--space-16)}
+  .fbody{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gutter)}
+  .fbrand{grid-column:1 / 5}
+  .fnavs{grid-column:7 / 13;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--grid-gutter)}
+  .social{grid-column:1 / 5}
+}
+
+/* ---------- S2 StickyMobileBar ---------- */
+.smb{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-bar);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);
+  padding:var(--space-3) var(--grid-margin) calc(var(--space-3) + env(safe-area-inset-bottom));background:var(--white);border-top:var(--line);
+  transition:transform var(--duration-base) var(--ease-out),opacity var(--duration-base) var(--ease-out)}
+.smb .btn{min-height:var(--btn-h-l)}
+.smb .btn--ember{padding-left:var(--space-5)}
+.smb.is-hidden{transform:translateY(100%);opacity:0;pointer-events:none}
+
+/* ---------- prototype toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(var(--space-20) + var(--space-4) + env(safe-area-inset-bottom));z-index:var(--z-toast);width:max-content;max-width:calc(100% - 2 * var(--grid-margin));
+  transform:translateX(-50%);padding:var(--space-3) var(--space-4);border-radius:var(--radius-sm);background:var(--ink-900);color:var(--white);font-size:var(--text-small-size);line-height:var(--text-small-lh);
+  opacity:0;pointer-events:none;transition:opacity var(--duration-base) var(--ease-out)}
+@media (min-width:1024px){.toast{bottom:var(--space-8)}}
+.toast.is-on{opacity:1}
+
+/* =====================================================================
+   Arventa motion (final touches, Enva 2026-12-05). Values from
+   arventa.webflow.io's IX3 timelines. Everything is gated on html.motion,
+   which JS adds only when prefers-reduced-motion is off, so content shows
+   with JS off or reduced motion on. No library, no smooth scroll, no marquee.
+   ===================================================================== */
+/* hero load: nav drops in, h1 rises char by char from a mask, trust strip fades */
+@keyframes arv-drop{from{opacity:0;transform:translateY(calc(var(--shift-nav) * -1))}}
+@keyframes arv-char{from{opacity:0;transform:translateY(100%) rotate(5deg)}}
+@keyframes arv-fade{from{opacity:0}}
+@keyframes arv-show{to{opacity:1}}
+.motion .fnav .pill{animation:arv-drop var(--duration-reveal) var(--ease-out) 230ms both}
+.motion [data-split]:not(.is-split){opacity:0;animation:arv-show 0s 1500ms forwards}
+[data-split] .w{display:inline-block;white-space:nowrap}
+.motion [data-split].is-split:not(.is-done) .w{clip-path:inset(-0.3em -0.2em 0 -0.2em)}
+[data-split] .c{display:inline-block}
+.motion [data-split]:not(.is-done) .c{animation:arv-char var(--duration-reveal) var(--ease-out) both;animation-delay:calc(330ms + var(--i) * var(--stagger-char))}
+.motion .hts{animation:arv-fade var(--duration-reveal) var(--ease-out) 1200ms both}
+.motion .hero-cta{animation:arv-drop-up var(--duration-reveal) var(--ease-out) 1000ms both}
+@keyframes arv-drop-up{from{opacity:0;transform:translateY(var(--shift-reveal))}}
+/* mobile menu opens with a short fade and drop */
+@keyframes arv-menu{from{opacity:0;transform:translateY(calc(var(--shift-menu) * -1))}}
+.menu-panel:not([hidden]){animation:arv-menu var(--duration-hover) var(--ease-out)}
+/* scroll reveals: [slide-up], [slide-up-2], [slide-up-3], [slide-multiple] */
+.motion [data-rv]{opacity:0;transform:translateY(var(--shift-reveal));transition:opacity var(--duration-reveal) var(--ease-out) var(--delay-reveal),transform var(--duration-reveal) var(--ease-out) var(--delay-reveal)}
+.motion [data-rv="2"]{transform:translateY(var(--shift-reveal-s));transition-delay:var(--delay-reveal-2)}
+.motion [data-rv="3"]{transform:translateY(var(--shift-reveal-s));transition-delay:var(--delay-reveal-3)}
+.motion [data-rv-multi]>*{opacity:0;transform:translateY(var(--shift-multi));transition:opacity var(--duration-reveal) var(--ease-out),transform var(--duration-reveal) var(--ease-out);transition-delay:calc(var(--delay-reveal) + var(--n,0) * var(--stagger-multi))}
+.motion [data-rv].is-in,.motion [data-rv-multi].is-in>*{opacity:1;transform:none}
+/* scroll-scrubbed image zoom [img-zoom] and footer tilt: CSS scroll timelines where supported, static elsewhere */
+@supports (animation-timeline:view()){
+  @keyframes arv-zoom{from{transform:scale(var(--zoom-from))}to{transform:scale(1)}}
+  .motion [data-zoom]{animation:arv-zoom linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  @keyframes arv-tilt{from{opacity:.8;transform:perspective(var(--tilt-perspective)) rotateX(var(--tilt-from))}to{opacity:1;transform:perspective(var(--tilt-perspective))}}
+  .motion .foot{transform-origin:50% 100%;animation:arv-tilt linear both;animation-timeline:view();animation-range:entry 0% entry var(--tilt-range)}
+}
+/* footer social icons: dim at rest, full on hover */
+.social a{opacity:.6;transition:opacity var(--duration-hover) var(--ease-out)}
+.social a:hover,.social a:focus-visible{opacity:1}
+
+/* ---------- Popups (2026-12-05) ---------- */
+.gas-btn{display:flex;align-items:center;gap:var(--space-2);width:100%;min-height:48px;margin-top:var(--space-2);padding:0;border:0;background:transparent;cursor:pointer;text-align:left;color:var(--ember-700);font:600 var(--text-small-size)/var(--text-small-lh) var(--font-body)}
+.gas-btn .chev{margin-left:auto;color:var(--ink-500);transition:transform var(--duration-hover) var(--ease-out)}
+@media (hover:hover){.gas-btn:hover .chev{transform:translateX(var(--space-1))}}
+.modal{border:0;padding:0;margin:auto;width:min(100% - 2 * var(--space-6), 560px);max-width:none;max-height:calc(100dvh - 2 * var(--space-8));border-radius:var(--radius-card);background:var(--white);color:var(--ink-700);overflow:auto;overscroll-behavior:contain}
+.modal::backdrop{background:var(--scrim-photo)}
+.modal-in{position:relative;padding:var(--card-pad);display:grid;gap:var(--space-4)}
+.modal-x{position:absolute;top:calc(var(--card-pad) - var(--space-2));right:calc(var(--card-pad) - var(--space-2));z-index:2;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:var(--radius-md);background:var(--white);color:var(--ink-900);cursor:pointer}
+@media (hover:hover){.modal-x:hover{background:var(--cream-100)}}
+.modal-h{font-family:var(--font-display);font-weight:400;font-optical-sizing:auto;font-size:var(--text-h3-size);line-height:var(--text-h3-lh);letter-spacing:var(--tracking-h3);color:var(--ink-900);padding-right:var(--space-12)}
+.modal .form-top{padding-right:var(--space-12)}
+.modal .callpanel{margin:0}
+.modal-alt{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+.lnk-btn{display:inline-flex;align-items:center;min-height:48px;padding:0;border:0;background:transparent;cursor:pointer;font:600 var(--text-small-size)/var(--text-small-lh) var(--font-body);color:var(--forest-700);text-decoration:underline;text-underline-offset:var(--space-1)}
+.modal.gas-body{background:var(--white)}
+.modal .gas-body,.modal-in.gas-body{padding:var(--card-pad);background:var(--white);font-size:var(--text-body-size);line-height:var(--text-body-lh)}
+.modal-in.gas-body p{margin:0}
+.modal-in.gas-body ol{display:grid;gap:var(--space-2);padding-left:var(--space-6)}
+.done{display:grid;justify-items:start;gap:var(--space-4)}
+.done[hidden],.bform[hidden]{display:none}
+.done:focus{outline:0}
+.done-ic{display:grid;place-items:center;width:var(--space-16);height:var(--space-16);border-radius:var(--radius-full);background:var(--forest-100);color:var(--forest-700)}
+.done-t{font:500 var(--text-lede-size)/var(--text-lede-lh) var(--font-body);color:var(--ink-900)}
+.done-note{font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+html:has(dialog[open]){overflow:hidden}
+@keyframes m-in{from{opacity:0;transform:translateY(var(--space-4))}}
+@keyframes m-fade{from{opacity:0}}
+.modal[open]{animation:m-in var(--duration-hover) var(--ease-out)}
+.modal[open]::backdrop{animation:m-fade var(--duration-hover) var(--ease-out)}
+@media (max-width:767.98px){
+  .modal{width:100%;margin:auto 0 0;max-height:calc(100dvh - var(--space-6));border-radius:var(--radius-card) var(--radius-card) 0 0}
+  @keyframes m-up{from{transform:translateY(100%)}}
+  .modal[open]{animation:m-up var(--duration-reveal) var(--ease-out)}
+}
+/* no JS: popups render inline under the hero */
+.no-js .modal{display:block;position:static;margin:var(--space-6) auto;max-height:none;border-radius:var(--radius-card)}
+.no-js .modal-x,.no-js .modal-alt,.no-js .gas-btn{display:none}
+
+/* ---------- Nav dropdowns v2 (2026-12-05): Hugeicons, tabbed Services mega menu ---------- */
+.dd-btn{display:inline-flex;align-items:center;gap:var(--space-1);min-height:48px;padding:0;border:0;background:transparent;cursor:pointer;font:500 var(--text-small-size)/var(--text-small-lh) var(--font-body);color:var(--ink-900);white-space:nowrap}
+.dd-chev,.mm-chev{width:16px;height:16px;color:var(--ink-500);transition:transform var(--duration-hover) var(--ease-out)}
+.dd-btn[aria-expanded="true"] .dd-chev,.mm-btn[aria-expanded="true"] .mm-chev{transform:rotate(180deg);color:var(--ember-600)}
+.dd-btn>span{position:relative}
+.dd-btn>span::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--space-2) * -1);height:2px;border-radius:1px;background:var(--ember-600);transform:scaleX(0);transform-origin:left;transition:transform var(--duration-hover) var(--ease-out)}
+.dd-btn[aria-expanded="true"]>span::after{transform:none}
+.has-dd--rel{position:relative}
+.dd{position:absolute;top:calc(100% + var(--space-2));z-index:var(--z-menu);background:var(--white);border:var(--line);border-radius:var(--radius-lg);padding:var(--space-3);color:var(--ink-700);text-align:left;max-height:calc(100dvh - var(--nav-top) - var(--nav-h) - var(--space-6));overflow:auto;overscroll-behavior:contain}
+.dd[hidden]{display:none}
+.dd ul{list-style:none}
+.dd--wide{left:50%;transform:translateX(-50%);width:min(1040px, 100vw - 2 * var(--grid-margin))}
+.has-dd--rel .dd{top:calc(100% + var(--space-4));left:calc(var(--space-4) * -1)}
+.motion .dd:not([hidden]){animation:arv-menu var(--duration-hover) var(--ease-out)}
+.motion .dd--wide:not([hidden]){animation:none}
+/* icon tile */
+.ic-sq{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:var(--radius-md);background:var(--cream-100);color:var(--forest-700);transition:background var(--duration-hover) var(--ease-out),color var(--duration-hover) var(--ease-out)}
+.ic-sq .i{width:20px;height:20px}
+.ic-sq--s{width:32px;height:32px;border-radius:var(--radius-sm)}
+.ic-sq--s .i{width:18px;height:18px}
+/* Services: tabs | pane | help card */
+.mega{display:grid;grid-template-columns:240px minmax(0,1fr) 248px;gap:var(--space-3);min-height:400px}
+.mega-tabs{display:grid;align-content:start;gap:var(--space-1);padding-right:var(--space-3);border-right:var(--line)}
+.mega-tab{display:flex;align-items:center;gap:var(--space-3);min-height:56px;padding:var(--space-2);border-radius:var(--radius-md);color:var(--ink-900);text-decoration:none;font:500 var(--text-small-size)/var(--text-small-lh) var(--font-body)}
+.mega-tl{flex:1}
+.mega-chev{width:16px;height:16px;color:var(--ink-500);opacity:0;transform:translateX(calc(var(--space-1) * -1));transition:opacity var(--duration-hover) var(--ease-out),transform var(--duration-hover) var(--ease-out)}
+.mega-tab.is-on{background:var(--cream-100)}
+.mega-tab.is-on .ic-sq{background:var(--forest-700);color:var(--white)}
+.mega-tab.is-on .mega-chev{opacity:1;transform:none}
+.mega-panes{padding:var(--space-3) var(--space-4)}
+.mega-pane{display:none}
+.mega-pane.is-on{display:block}
+.motion .mega-pane.is-on{animation:arv-menu var(--duration-hover) var(--ease-out)}
+.mega-ph{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-4);padding-bottom:var(--space-3);margin-bottom:var(--space-3);border-bottom:var(--line)}
+.mega-h{font-family:var(--font-display);font-weight:400;font-optical-sizing:auto;font-size:var(--text-h3-size);line-height:var(--text-h3-lh);letter-spacing:var(--tracking-h3);color:var(--ink-900)}
+.mega-all{display:inline-flex;align-items:center;gap:var(--space-1);min-height:40px;white-space:nowrap;color:var(--forest-700);font:600 var(--text-small-size)/var(--text-small-lh) var(--font-body);text-decoration:none}
+.mega-all .i{width:16px;height:16px;transition:transform var(--duration-hover) var(--ease-out)}
+@media (hover:hover){.mega-all:hover .i{transform:translateX(var(--space-1))}}
+.mega-body{columns:2;column-gap:var(--space-6)}
+.mega-grp{break-inside:avoid;margin-bottom:var(--space-3)}
+.mega-sub{margin:0 0 var(--space-1) var(--space-2);font:600 var(--text-small-size)/var(--text-small-lh) var(--font-body);color:var(--ink-500)}
+.mega-link{display:flex;align-items:center;min-height:40px;padding:0 var(--space-2);border-radius:var(--radius-sm);color:var(--ink-700);text-decoration:none;font-size:var(--text-small-size);line-height:var(--text-small-lh)}
+@media (hover:hover){.mega-link:hover{background:var(--cream-100);color:var(--ink-900)}.mega-tab:hover{background:var(--cream-100)}.mega-tab:hover .mega-chev{opacity:1;transform:none}}
+.mega-link:focus-visible,.mega-tab:focus-visible,.chip-town:focus-visible,.ab-row:focus-visible{outline:2px solid var(--forest-700);outline-offset:-2px}
+.mega-cta{display:flex;flex-direction:column;gap:var(--space-2);align-self:start;padding:var(--space-5);border-radius:var(--radius-md);background:var(--cream-100)}
+.mega-cta-h{font-family:var(--font-display);font-weight:400;font-optical-sizing:auto;font-size:var(--text-lede-size);line-height:var(--text-lede-lh);color:var(--ink-900);margin-bottom:var(--space-2)}
+.mega-cta .btn{flex-wrap:nowrap;gap:var(--space-2);justify-content:center;padding-left:var(--space-3);padding-right:var(--space-3);white-space:nowrap}
+.mega-cta .btn .i{width:20px;height:20px}
+.mega-cta-l{display:flex;align-items:center;gap:var(--space-2);min-height:40px;color:var(--forest-700);font:600 var(--text-small-size)/var(--text-small-lh) var(--font-body);text-decoration:none}
+.mega-cta-l .i{width:18px;height:18px}
+@media (hover:hover){.mega-cta-l:hover{text-decoration:underline;text-underline-offset:var(--space-1)}}
+/* Service areas: chips */
+.dd--areas{width:460px;padding:var(--space-5)}
+.dd-head{display:flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-4);color:var(--forest-700)}
+.dd-head .i{width:20px;height:20px}
+.dd-ht{font:600 var(--text-small-size)/var(--text-small-lh) var(--font-body);color:var(--ink-900)}
+.dd-count{margin-left:auto;font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+.town-chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.chip-town{display:inline-flex;align-items:center;min-height:36px;padding:0 var(--space-3);border:var(--line);border-radius:var(--radius-full);color:var(--ink-700);text-decoration:none;font-size:var(--text-small-size);line-height:var(--text-small-lh);white-space:nowrap;transition:background var(--duration-hover) var(--ease-out),border-color var(--duration-hover) var(--ease-out)}
+@media (hover:hover){.chip-town:hover{background:var(--forest-100);border-color:var(--forest-700);color:var(--forest-900)}}
+.dd-foot2{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-top:var(--space-5);padding-top:var(--space-3);border-top:var(--line)}
+.dd-base{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-small-size);line-height:var(--text-small-lh);color:var(--ink-500)}
+.dd-base .i{width:18px;height:18px}
+/* About: two groups, icon rows */
+.dd--about{width:500px;padding:var(--space-4)}
+.ab-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+.ab-grp .mega-sub{margin:var(--space-1) 0 var(--space-2) var(--space-2)}
+.ab-row{display:flex;align-items:center;gap:var(--space-3);min-height:52px;padding:var(--space-1) var(--space-2);border-radius:var(--radius-md);color:var(--ink-900);text-decoration:none;font:500 var(--text-small-size)/var(--text-small-lh) var(--font-body)}
+@media (hover:hover){.ab-row:hover{background:var(--cream-100)}.ab-row:hover .ic-sq{background:var(--forest-700);color:var(--white)}}
+/* mobile tree inside the hamburger */
+@media (max-width:1023.98px){.menu-panel{max-height:calc(100dvh - var(--nav-top) - var(--nav-h) - var(--space-2) - var(--btn-h-l) - 2 * var(--space-3) - env(safe-area-inset-bottom) - var(--space-4))}}
+/* the menu must not widen the pill (town chips are nowrap) */
+.menu-panel{width:0;min-width:100%}
+.mm-top{list-style:none}
+.mm-top>li{border-bottom:var(--line)}
+.mm-top>li:last-child{border-bottom:0}
+.mm-btn{display:flex;align-items:center;gap:var(--space-3);width:100%;padding:0;border:0;background:transparent;cursor:pointer;text-align:left;color:var(--ink-900);text-decoration:none;font:500 var(--text-body-size)/var(--text-body-lh) var(--font-body)}
+.mm-bl{flex:1}
+.mm-btn--1{min-height:56px}
+.mm-btn--2{min-height:52px;font-size:var(--text-small-size);line-height:var(--text-small-lh);font-weight:600}
+.mm-btn--2[aria-expanded="true"] .ic-sq{background:var(--forest-700);color:var(--white)}
+.mm-sub[hidden]{display:none}
+.mm-sub--1{padding-bottom:var(--space-3)}
+.mm-sub--2{padding:0 0 var(--space-3) var(--space-4);border-left:var(--line);margin-left:var(--space-4)}
+.mm-cats,.mm-list{list-style:none}
+.mm-link{display:flex;align-items:center;justify-content:space-between;min-height:44px;color:var(--ink-700);text-decoration:none;font-size:var(--text-small-size);line-height:var(--text-small-lh)}
+.mm-link--1{min-height:56px;color:var(--ink-900);font-weight:500;font-size:var(--text-body-size);line-height:var(--text-body-lh)}
+.mm-link--1 .i{width:18px;height:18px;color:var(--ink-500)}
+.mm-link--all{color:var(--forest-700);font-weight:600}
+.mm-sublbl{margin-top:var(--space-2);font:600 var(--text-small-size)/var(--text-small-lh) var(--font-body);color:var(--ink-500)}
+.town-chips--m{padding:var(--space-2) 0}
+.town-chips--m .chip-town{min-height:44px}
+.ab-row--m{padding-left:0}
+
+/* ---------- Motion v2 (2026-12-05): section choreography. All gated on html.motion ---------- */
+/* h2: words rise out of a mask */
+.motion [data-rvh] .wm{display:inline-block;clip-path:inset(-0.4em -0.2em -0.25em -0.2em)}
+.motion [data-rvh] .wi{display:inline-block;opacity:0;transform:translateY(105%);transition:transform var(--duration-draw) var(--ease-out),opacity var(--duration-reveal) var(--ease-out);transition-delay:calc(var(--delay-reveal) + var(--i) * var(--stagger-word))}
+.motion [data-rvh].is-in .wi{opacity:1;transform:none}
+/* eyebrow square spins in */
+.motion .eb::before{transform:scale(0) rotate(-90deg);transition:transform var(--duration-reveal) var(--ease-out) 100ms}
+.motion .eb.is-in::before{transform:none}
+/* services: hairline draws, number slides, photo opens upward */
+/* Stacking service cards (§6.19): each card sticks under the nav and the next one slides over it;
+   the covered card eases back (scale + dim) and its photo drifts (parallax). JS sets --p / --py. */
+.motion .svc-list{--stack-top:var(--space-4);padding-bottom:var(--space-6)}
+.motion .svc{position:sticky;top:calc(var(--stack-top) + var(--si,0) * var(--space-3));transform-origin:50% 0;
+  scale:calc(1 - var(--p,0) * .06);will-change:scale}
+.motion .svc>*{transition:opacity var(--duration-fast) linear}
+.motion .svc[style*="--p"]>*{opacity:calc(1 - var(--p,0) * .45)}
+.motion .svc:nth-child(1){--si:0}.motion .svc:nth-child(2){--si:1}.motion .svc:nth-child(3){--si:2}
+.motion .svc:nth-child(4){--si:3}.motion .svc:nth-child(5){--si:4}.motion .svc:nth-child(6){--si:5}
+.motion .svc .photo img{scale:1.14;translate:0 calc(var(--py,0) * 6%)}
+@media (min-width:1024px){.motion .svc-list{--stack-top:calc(var(--nav-top) + var(--nav-h) + var(--space-4))}}
+@media (max-height:639.98px){.motion .svc{position:relative;top:auto}}
+.motion .svc .svc-n{opacity:0;translate:0 50%;transition:opacity var(--duration-reveal) var(--ease-out) 300ms,translate var(--duration-draw) var(--ease-out) 300ms}
+.motion .svc.is-in .svc-n{opacity:1;translate:0 0}
+.motion .svc .photo{clip-path:inset(100% 0 0 0 round var(--radius-card));transition:clip-path var(--duration-draw) var(--ease-out) 250ms}
+.motion .svc.is-in .photo{clip-path:inset(0 0 0 0 round var(--radius-card))}
+/* before/after frame opens the same way */
+.motion .ba-grid .ba-frame{clip-path:inset(0 50% 0 50% round var(--radius-card));transition:clip-path var(--duration-draw) var(--ease-out) var(--delay-reveal)}
+.motion .ba-grid.is-in .ba-frame{clip-path:inset(0 0 0 0 round var(--radius-card))}
+/* stars fill left to right */
+.motion .stars .s-full{width:0;transition:width var(--duration-count) var(--ease-out) 400ms}
+.motion .is-in .stars .s-full{width:var(--fill)}
+/* cards lift on hover (translate, so it never fights the reveal transform) */
+@media (hover:hover){
+  .motion .pcard,.motion .tq,.motion .rcard{transition:translate var(--duration-hover) var(--ease-out),opacity var(--duration-reveal) var(--ease-out) var(--delay-reveal),transform var(--duration-reveal) var(--ease-out) var(--delay-reveal)}
+  .motion .pcard:hover,.motion .tq:hover{translate:0 calc(var(--shift-lift) * -1)}
+  .motion .pcard .pcard-top .i{transition:transform var(--duration-hover) var(--ease-out)}
+  .motion .pcard:hover .pcard-top .i{transform:rotate(-8deg) scale(1.08)}
+  .motion .svc .photo img{transition:scale var(--duration-slow) var(--ease-out)}
+  .motion .svc:hover .photo img{scale:1.18}
+}
+@supports (animation-timeline:view()){
+  /* story band opens from an inset card to full bleed as it scrolls in */
+  @keyframes arv-open{from{clip-path:inset(0 var(--grid-margin) round var(--radius-panel))}to{clip-path:inset(0 0 round 0)}}
+  .motion .story{animation:arv-open linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+}
+@supports (animation-timeline:scroll()){
+  /* reading progress: one ember hairline at the very top */
+  @keyframes arv-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .motion .sprog{position:fixed;top:0;left:0;right:0;height:3px;z-index:var(--z-toast);background:var(--ember-600);transform-origin:0 50%;pointer-events:none;animation:arv-prog linear both;animation-timeline:scroll(root)}
+}
+.sprog{display:none}
+.motion .sprog{display:block}
+@supports not (animation-timeline:scroll()){.motion .sprog{display:none}}
+
+/* ======================================================================
+   Inner pages (§6.21): page hero, service cards, contact cards, CTA band
+   ====================================================================== */
+.phero{padding:calc(var(--nav-top) + var(--nav-h) + var(--space-6)) 0 var(--space-8)}
+.crumbs{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-6);list-style:none;font:500 var(--text-caption-size)/var(--text-caption-lh) var(--font-body);letter-spacing:var(--tracking-caption);text-transform:uppercase;color:var(--ink-500)}
+.crumbs li+li::before{content:"/";margin-right:var(--space-2);color:var(--stone-500)}
+.crumbs a{color:inherit;text-decoration:none}.crumbs a:hover{color:var(--forest-700)}
+.phero-grid{display:grid;gap:var(--space-8);align-items:end}
+.phero-t{display:grid;gap:var(--space-5);justify-items:start}
+.ph1{font-family:var(--font-display);font-weight:400;font-size:clamp(44px,7vw,88px);line-height:1.02;letter-spacing:-.02em;color:var(--ink-900)}
+.phero-acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-6);margin-top:var(--space-2)}
+.phero .photo{--ar:4 / 3}
+@media (min-width:1024px){
+  .phero{padding-top:calc(var(--nav-top) + var(--nav-h) + var(--space-16))}
+  .phero-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gutter)}
+  .phero-t{grid-column:1 / 8}.phero-grid>.photo{grid-column:8 / 13}
+  .phero-grid--solo .phero-t{grid-column:1 / 11}
+}
+.cgrid{display:grid;gap:var(--space-4)}
+@media (min-width:768px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.cgrid--4{grid-template-columns:repeat(4,minmax(0,1fr))}.cgrid--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ccard{display:grid;gap:var(--space-4);align-content:start;padding:var(--card-pad);background:var(--surface-card);border:var(--line);border-radius:var(--radius-card)}
+.ccard>.i{width:var(--icon-md);height:var(--icon-md);color:var(--ember-600)}
+.ccard ul{list-style:none;display:grid;gap:var(--space-2)}
+.ccard li{display:flex;align-items:center;gap:var(--space-2);color:var(--ink-700)}
+.ccard li .i{color:var(--forest-700);flex:none}
+.ccard .cv{font-family:var(--font-display);font-size:var(--text-h3-size);line-height:var(--text-h3-lh);color:var(--ink-900);text-decoration:none}
+.ccard .cacts{margin-top:auto;display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-6);align-items:center}
+.motion .ccard{transition:translate var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out)}
+@media (hover:hover){.motion .ccard:hover{translate:0 calc(-1 * var(--shift-lift));border-color:var(--stone-500)}}
+.olinks{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.olinks a{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-4);background:var(--white);border:var(--line);border-radius:var(--radius-md);color:var(--ink-900);font-weight:500;text-decoration:none}
+.olinks a:hover{border-color:var(--forest-700)}
+.olinks .i{color:var(--ember-600)}
+.pcta{display:grid;gap:var(--space-5);justify-items:center;text-align:center;padding:var(--space-12) var(--card-pad);background:var(--forest-700);border-radius:var(--radius-panel);color:var(--white)}
+.pcta .h2{color:var(--white)}.pcta p{color:var(--cream-200);max-width:560px}
+.pcta .phero-acts{justify-content:center}
+.cmap{position:relative;overflow:hidden;border:var(--line);border-radius:var(--radius-card);background:var(--cream-200);aspect-ratio:16 / 9;min-height:280px}
+.cmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+button.lnk{background:none;border:0;padding:0;font:inherit;color:var(--forest-700);cursor:pointer;text-align:left}
+
+.chk{list-style:none;display:grid;gap:var(--space-3) var(--space-8)}
+@media (min-width:768px){.chk--2{grid-template-columns:repeat(2,minmax(0,1fr))}.chk--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.chk li{display:flex;gap:var(--space-3);align-items:flex-start;padding-bottom:var(--space-3);border-bottom:var(--line);color:var(--ink-900)}
+.chk li .i{flex:none;margin-top:2px;color:var(--ember-600)}
+.ccard .num{font-family:var(--font-display);font-size:var(--text-h3-size);line-height:1;color:var(--ember-600)}
+.ccard p{color:var(--ink-700)}
+.ccard .meta{font:500 var(--text-caption-size)/var(--text-caption-lh) var(--font-body);letter-spacing:var(--tracking-caption);text-transform:uppercase;color:var(--ink-500)}
+.qa{display:grid;border-top:var(--line);max-width:880px}
+.qa details{border-bottom:var(--line)}
+.qa summary{display:flex;justify-content:space-between;gap:var(--space-4);align-items:center;min-height:64px;padding:var(--space-4) 0;cursor:pointer;list-style:none;font-family:var(--font-display);font-size:var(--text-h3-size);line-height:var(--text-h3-lh);color:var(--ink-900)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .i{flex:none;transition:rotate var(--duration-fast) var(--ease-out);color:var(--ember-600)}
+.qa details[open] summary .i{rotate:180deg}
+.qa details p{padding:0 0 var(--space-5);color:var(--ink-700);max-width:720px}
+.split{display:grid;gap:var(--space-8)}
+@media (min-width:1024px){.split{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gutter)}.split>:first-child{grid-column:1 / 6}.split>:last-child{grid-column:7 / 13}}
+.note{padding:var(--space-5) var(--card-pad);border-left:3px solid var(--ember-600);background:var(--white);border-radius:var(--radius-sm);color:var(--ink-700)}
+.ccard--dark{background:var(--forest-700);border-color:var(--forest-700);color:var(--white)}
+.ccard--dark .h3,.ccard--dark p,.ccard--dark li{color:var(--white)}.ccard--dark .meta{color:var(--cream-200)}
+.ccard--feat{grid-column:1 / -1}
+@media (min-width:1024px){.ccard--feat .h3{font-size:clamp(28px,3vw,40px);line-height:1.1}}
+.team{list-style:none;display:grid;gap:var(--space-3);grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:768px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:1024px){.team{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.team li{display:grid;gap:var(--space-1);padding:var(--space-4);background:var(--white);border:var(--line);border-radius:var(--radius-md)}
+.team b{font-family:var(--font-display);font-weight:400;font-size:20px;color:var(--ink-900)}
+.team span{font:500 var(--text-caption-size)/var(--text-caption-lh) var(--font-body);letter-spacing:var(--tracking-caption);text-transform:uppercase;color:var(--ink-500)}
+</style>
+</head>
+<body>
+
+<!-- Icon sprite: one set, 24 viewBox, drawn for 1.5 stroke (§6.4.6) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8.04253 9.89057L8.32962 9.54607C9.13196 8.58326 9.53312 8.10186 9.67708 7.56536C9.79932 7.10976 9.79165 6.62904 9.65494 6.17757C9.49394 5.64593 9.07762 5.17757 8.24498 4.24085C7.64122 3.56162 7.33933 3.222 6.97835 3.09096C6.67272 2.98002 6.33952 2.97023 6.0279 3.06303C5.65985 3.17264 5.33854 3.49395 4.69593 4.13656L3.87514 4.95736C3.42449 5.408 3.19917 5.63332 3.08405 5.94695C2.96892 6.26057 2.99192 6.54106 3.03791 7.10204C3.64253 14.477 9.52318 20.3577 16.8981 20.9623C17.4591 21.0083 17.7396 21.0313 18.0532 20.9161C18.3669 20.801 18.5922 20.5757 19.0428 20.125L19.8636 19.3043C20.5062 18.6616 20.8275 18.3403 20.9371 17.9723C21.03 17.6607 21.0202 17.3275 20.9092 17.0218C20.7782 16.6608 20.4386 16.359 19.7593 15.7552C18.8226 14.9226 18.3542 14.5062 17.8226 14.3452C17.3711 14.2085 16.8904 14.2009 16.4348 14.3231C15.8983 14.4671 15.4169 14.8682 14.4541 15.6706L14.1096 15.9577C11.2048 14.9894 9.00786 12.7866 8.04253 9.89057Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M18.5 12L4.99997 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 18.502V5.00195" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M18 13.002C18 13.002 13.5811 19.0019 12 19.002C10.4188 19.002 6 13.002 6 13.002" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5L20 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4 12L20 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4 19L20 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18.9991 19L5 5.00098" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 5L5.00092 18.999" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M13.6177 21.367C13.1841 21.773 12.6044 22 12.0011 22C11.3978 22 10.8182 21.773 10.3845 21.367C6.41302 17.626 1.09076 13.4469 3.68627 7.37966C5.08963 4.09916 8.45834 2 12.0011 2C15.5439 2 18.9126 4.09916 20.316 7.37966C22.9082 13.4393 17.599 17.6389 13.6177 21.367Z" stroke="currentColor" stroke-width="1.5"/><path d="M15.5 11C15.5 12.933 13.933 14.5 12 14.5C10.067 14.5 8.5 12.933 8.5 11C8.5 9.067 10.067 7.5 12 7.5C13.933 7.5 15.5 9.067 15.5 11Z" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M13 13.5032H11C10.1716 13.5032 9.5 14.1748 9.5 15.0032V20.5012C9.5 21.0539 9.05114 21.5032 8.49854 21.4977C6.17337 21.4744 4.88133 21.3333 4.02513 20.4771C3 19.452 3 17.8021 3 14.5023V11.9918C3 10.3106 3 9.46999 3.3559 8.74231C3.71179 8.01463 4.37533 7.49854 5.70241 6.46637L7.70242 4.91081C9.76689 3.30511 10.7991 2.50226 12 2.50226C13.2009 2.50226 14.2331 3.30511 16.2976 4.91081L18.2976 6.46636C19.6247 7.49854 20.2882 8.01463 20.6441 8.74231C21 9.46999 21 10.3106 21 11.9918V14.5023C21 17.8021 21 19.452 19.9749 20.4771C19.1187 21.3333 17.8266 21.4744 15.5015 21.4977C14.9489 21.5032 14.5 21.0539 14.5 20.5012V15.0032C14.5 14.1748 13.8284 13.5032 13 13.5032Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M13.9248 21H10.0752C5.44476 21 3.12955 21 2.27636 19.4939C1.42317 17.9879 2.60736 15.9914 4.97574 11.9985L6.90057 8.75333C9.17559 4.91778 10.3131 3 12 3C13.6869 3 14.8244 4.91777 17.0994 8.75332L19.0243 11.9985C21.3926 15.9914 22.5768 17.9879 21.7236 19.4939C20.8704 21 18.5552 21 13.9248 21Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12 9V13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12.125 16.75H12M12.25 16.75C12.25 16.8881 12.1381 17 12 17C11.8619 17 11.75 16.8881 11.75 16.75C11.75 16.6119 11.8619 16.5 12 16.5C12.1381 16.5 12.25 16.6119 12.25 16.75Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-lr" viewBox="0 0 24 24"><path d="M5 9C4.39316 9.58984 2 11.1597 2 12C2 12.8403 4.39316 14.4102 5 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 9C19.6068 9.58984 22 11.1597 22 12C22 12.8403 19.6068 14.4102 19 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M2.42285 11.9795H21.868" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><circle cx="7.5" cy="7.5" r="1.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M5 21C9.37246 15.775 14.2741 8.88406 21.4975 13.5424" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M13.8561 22C26.0783 19 19.2338 7 10.9227 2C9.9453 5.5 8.47838 6.5 5.54497 10C1.66121 14.6339 3.5895 20 8.96719 22C8.1524 21 6.04958 18.9008 7.5 16C8 15 9 14 8.5 12C9.47778 12.5 11.5 13 12 15.5C12.8148 14.5 13.6604 12.4 12.8783 10C19 14.5 16.5 19 13.8561 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M21 14.25L20.1689 13.591C19.223 12.841 18.75 12.466 18.75 12C18.75 11.534 19.223 11.159 20.1689 10.409L21 9.75M3 9.75L3.83115 10.409C4.77705 11.159 5.25 11.534 5.25 12C5.25 12.466 4.77705 12.841 3.83115 13.591L3 14.25" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M14.5718 21L14.7282 19.9412C14.9062 18.7362 14.9951 18.1337 15.4019 17.8986C15.8087 17.6635 16.3744 17.8876 17.5058 18.3358L18.5 18.7296M9.4282 3L9.27182 4.0588C9.09384 5.26379 9.00486 5.86629 8.59808 6.10139C8.1913 6.3365 7.62558 6.1124 6.49416 5.6642L5.5 5.27038" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M5 18.7317L6.07032 18.3375C7.2884 17.8889 7.89747 17.6645 8.33521 17.8994C8.77295 18.1343 8.86844 18.7367 9.05941 19.9414L9.22722 21M19 5.26825L17.9297 5.66249C16.7116 6.11115 16.1025 6.33548 15.6648 6.1006C15.2271 5.86571 15.1316 5.26333 14.9406 4.05859L14.7728 3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 12.0003H5M15.5 17.9998L8.5 6M15.5 6.00025L8.5 18" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M3.5 13.678C3.5 9.49387 7.08079 5.35907 9.59413 2.97222C10.9591 1.67593 13.0409 1.67593 14.4059 2.97222C16.9192 5.35907 20.5 9.49387 20.5 13.678C20.5 17.7804 17.2812 22 12 22C6.71878 22 3.5 17.7804 3.5 13.678Z" stroke="currentColor" stroke-width="1.5"/><path d="M16 14C16 16.2091 14.2091 18 12 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M5.22576 11.3294L12.224 2.34651C12.7713 1.64397 13.7972 2.08124 13.7972 3.01707V9.96994C13.7972 10.5305 14.1995 10.985 14.6958 10.985H18.0996C18.8729 10.985 19.2851 12.0149 18.7742 12.6706L11.776 21.6535C11.2287 22.356 10.2028 21.9188 10.2028 20.9829V14.0301C10.2028 13.4695 9.80048 13.015 9.3042 13.015H5.90035C5.12711 13.015 4.71494 11.9851 5.22576 11.3294Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M17.854 12.16C17.471 12.6105 16.7631 12.6138 16.3165 12.1671L11.8329 7.68351C11.3862 7.23686 11.3895 6.529 11.84 6.14596L13.071 5.09939C13.9559 4.34704 15.0349 3.84824 16.2044 3.6509L16.9294 3.52858C17.614 3.41306 18.3339 3.65221 18.8475 4.16577L19.8342 5.15255C20.3478 5.66611 20.5869 6.38601 20.4714 7.07063L20.3491 7.79559C20.1518 8.9651 19.653 10.0441 18.9006 10.929L17.854 12.16Z" stroke="currentColor" stroke-width="1.5"/><path d="M19.5 4.5L21.5 2.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M2.5 21.5L4.5 19.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M6.14596 11.84C6.52901 11.3895 7.23686 11.3862 7.68351 11.8329L12.1671 16.3165C12.6138 16.7631 12.6105 17.471 12.16 17.854L10.929 18.9006C10.0441 19.653 8.9651 20.1518 7.79559 20.3491L7.07063 20.4714C6.38601 20.5869 5.66611 20.3478 5.15255 19.8342L4.16577 18.8475C3.65221 18.3339 3.41306 17.614 3.52858 16.9294L3.6509 16.2044C3.84824 15.0349 4.34704 13.9559 5.09939 13.071L6.14596 11.84Z" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 12.5L10.5 10.5M11.5 15.5L13.5 13.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M2 5.94145C5.5 9.37313 10.5755 7.90241 11.7324 5.94145C11.9026 5.65301 12 5.31814 12 4.96096C12 3.87795 11.1046 3 10 3C8.89543 3 8 3.87795 8 4.96096" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M17 8.92814C17 7.31097 18.1193 6 19.5 6C20.8807 6 22 7.31097 22 8.92814C22 9.6452 21.7799 10.3021 21.4146 10.8111C19.3463 14.1915 9.2764 12.9164 4 11.8563" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M13.0854 19.8873C13.2913 20.5356 13.8469 21 14.5 21C15.3284 21 16 20.2528 16 19.331C16 19.0176 15.9224 18.7244 15.7873 18.4738C14.4999 15.9925 7.99996 14.3239 2 18.7746" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M19 15.5H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M14.4961 2.00027H9.49609C8.66767 2.00027 7.99609 2.67185 7.99609 3.50027C7.99609 4.3287 8.66767 5.00027 9.49609 5.00027H14.4961C15.3245 5.00027 15.9961 4.3287 15.9961 3.50027C15.9961 2.67185 15.3245 2.00027 14.4961 2.00027Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M7.99609 15.0003H11.4247M7.99609 11.0003H15.9961" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M15.9961 3.50027C17.5496 3.54709 18.4761 3.72035 19.1174 4.36164C19.9961 5.24032 19.9961 6.65451 19.9961 9.4829L19.9961 15.9997C19.9961 18.8282 19.9961 20.2424 19.1174 21.1211C18.2387 21.9997 16.8245 21.9997 13.9961 21.9997L9.99609 21.9997C7.16767 21.9997 5.75346 21.9997 4.87478 21.1211C3.9961 20.2424 3.9961 18.8282 3.99609 15.9998L3.99611 9.48296C3.9961 6.65453 3.9961 5.24031 4.87478 4.36163C5.51606 3.72034 6.44261 3.54708 7.99599 3.50027" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M16 2V6M8 2V6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 4H11C7.22876 4 5.34315 4 4.17157 5.17157C3 6.34315 3 8.22876 3 12V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C21 19.6569 21 17.7712 21 14V12C21 8.22876 21 6.34315 19.8284 5.17157C18.6569 4 16.7712 4 13 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M3 10H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12.1258 14H12.0008M12.1258 18H12.0008M7.625 14H7.5M7.625 18H7.5M16.625 14H16.5M12.2508 14C12.2508 14.1381 12.1389 14.25 12.0008 14.25C11.8628 14.25 11.7508 14.1381 11.7508 14C11.7508 13.8619 11.8628 13.75 12.0008 13.75C12.1389 13.75 12.2508 13.8619 12.2508 14ZM12.2508 18C12.2508 18.1381 12.1389 18.25 12.0008 18.25C11.8628 18.25 11.7508 18.1381 11.7508 18C11.7508 17.8619 11.8628 17.75 12.0008 17.75C12.1389 17.75 12.2508 17.8619 12.2508 18ZM7.75 14C7.75 14.1381 7.63807 14.25 7.5 14.25C7.36193 14.25 7.25 14.1381 7.25 14C7.25 13.8619 7.36193 13.75 7.5 13.75C7.63807 13.75 7.75 13.8619 7.75 14ZM7.75 18C7.75 18.1381 7.63807 18.25 7.5 18.25C7.36193 18.25 7.25 18.1381 7.25 18C7.25 17.8619 7.36193 17.75 7.5 17.75C7.63807 17.75 7.75 17.8619 7.75 18ZM16.75 14C16.75 14.1381 16.6381 14.25 16.5 14.25C16.3619 14.25 16.25 14.1381 16.25 14C16.25 13.8619 16.3619 13.75 16.5 13.75C16.6381 13.75 16.75 13.8619 16.75 14Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><path d="M10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C22 6.34315 22 8.22876 22 12C22 15.7712 22 17.6569 20.8284 18.8284C19.6569 20 17.7712 20 14 20H10C6.22876 20 4.34315 20 3.17157 18.8284C2 17.6569 2 15.7712 2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M2.5 9H21.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M14 15L18 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M16.9265 8.02637H13.9816C12.9378 8.02637 12.0894 8.86847 12.0817 9.91229L11.9964 21.4268M10.082 14.0017H14.8847" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M3 12C3 7.75736 3 5.63604 4.31802 4.31802C5.63604 3 7.75736 3 12 3C16.2426 3 18.364 3 19.682 4.31802C21 5.63604 21 7.75736 21 12C21 16.2426 21 18.364 19.682 19.682C18.364 21 16.2426 21 12 21C7.75736 21 5.63604 21 4.31802 19.682C3 18.364 3 16.2426 3 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M17.3748 6.75024H17.2498M17.4998 6.75024C17.4998 6.88832 17.3878 7.00024 17.2498 7.00024C17.1117 7.00024 16.9998 6.88832 16.9998 6.75024C16.9998 6.61217 17.1117 6.50024 17.2498 6.50024C17.3878 6.50024 17.4998 6.61217 17.4998 6.75024Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M15.5 16C15.5 19.3137 12.8137 22 9.5 22C6.18629 22 3.5 19.3137 3.5 16C3.5 13.1988 5.41964 10.8459 8.01518 10.1851C8.32349 10.1067 8.47765 10.0674 8.70429 10.1147C8.96391 10.1689 9.28169 10.4159 9.39825 10.6541C9.5 10.8621 9.5 11.0747 9.5 11.5C9.5 11.9141 9.5 12.1212 9.46444 12.251C9.39434 12.5068 9.38565 12.5214 9.19494 12.7057C9.0982 12.7992 8.75264 12.9884 8.06154 13.3667C7.13101 13.8761 6.5 14.8644 6.5 16C6.5 17.6569 7.84315 19 9.5 19C11.1569 19 12.5 17.6569 12.5 16V3.5C12.5 3.03406 12.5 2.80109 12.5761 2.61732C12.6776 2.37229 12.8723 2.17761 13.1173 2.07612C13.3011 2 13.5341 2 14 2C14.4586 2 14.6879 2 14.8402 2.05007C15.0921 2.13294 15.1895 2.20479 15.3431 2.42104C15.4358 2.55169 15.5312 2.86045 15.722 3.47798C16.208 5.05079 17.4492 6.29199 19.022 6.77796C19.6395 6.96876 19.9483 7.06416 20.079 7.15694C20.2952 7.31049 20.3671 7.4079 20.4499 7.65983C20.5 7.81205 20.5 8.04137 20.5 8.5C20.5 8.93968 20.5 9.15952 20.4051 9.36157C20.2923 9.6016 20.007 9.83809 19.7502 9.90446C19.5341 9.96032 19.3589 9.92728 19.0085 9.86122C17.6981 9.61412 16.5006 9.04749 15.5 8.24537V16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M7 10V17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M11 13V17M11 13C11 11.3431 12.3431 10 14 10C15.6569 10 17 11.3431 17 13V17M11 13V10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M7.125 6.75H7M7.25 6.75C7.25 6.88807 7.13807 7 7 7C6.86193 7 6.75 6.88807 6.75 6.75C6.75 6.61193 6.86193 6.5 7 6.5C7.13807 6.5 7.25 6.61193 7.25 6.75Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M3 12C3 7.75736 3 5.63604 4.31802 4.31802C5.63604 3 7.75736 3 12 3C16.2426 3 18.364 3 19.682 4.31802C21 5.63604 21 7.75736 21 12C21 16.2426 21 18.364 19.682 19.682C18.364 21 16.2426 21 12 21C7.75736 21 5.63604 21 4.31802 19.682C3 18.364 3 16.2426 3 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <!-- hi-*: Hugeicons free set (MIT), @hugeicons/core-free-icons 4.4.0. The i-* symbols above also hold Hugeicons paths (swapped 2026-12-05, ids kept). -->
+  <symbol id="hi-down" viewBox="0 0 24 24"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-right" viewBox="0 0 24 24"><path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-upright" viewBox="0 0 24 24"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-snow" viewBox="0 0 24 24"><path d="M21 14.25L20.1689 13.591C19.223 12.841 18.75 12.466 18.75 12C18.75 11.534 19.223 11.159 20.1689 10.409L21 9.75M3 9.75L3.83115 10.409C4.77705 11.159 5.25 11.534 5.25 12C5.25 12.466 4.77705 12.841 3.83115 13.591L3 14.25" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M14.5718 21L14.7282 19.9412C14.9062 18.7362 14.9951 18.1337 15.4019 17.8986C15.8087 17.6635 16.3744 17.8876 17.5058 18.3358L18.5 18.7296M9.4282 3L9.27182 4.0588C9.09384 5.26379 9.00486 5.86629 8.59808 6.10139C8.1913 6.3365 7.62558 6.1124 6.49416 5.6642L5.5 5.27038" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M5 18.7317L6.07032 18.3375C7.2884 17.8889 7.89747 17.6645 8.33521 17.8994C8.77295 18.1343 8.86844 18.7367 9.05941 19.9414L9.22722 21M19 5.26825L17.9297 5.66249C16.7116 6.11115 16.1025 6.33548 15.6648 6.1006C15.2271 5.86571 15.1316 5.26333 14.9406 4.05859L14.7728 3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 12.0003H5M15.5 17.9998L8.5 6M15.5 6.00025L8.5 18" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-fire" viewBox="0 0 24 24"><path d="M13.8561 22C26.0783 19 19.2338 7 10.9227 2C9.9453 5.5 8.47838 6.5 5.54497 10C1.66121 14.6339 3.5895 20 8.96719 22C8.1524 21 6.04958 18.9008 7.5 16C8 15 9 14 8.5 12C9.47778 12.5 11.5 13 12 15.5C12.8148 14.5 13.6604 12.4 12.8783 10C19 14.5 16.5 19 13.8561 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-drop" viewBox="0 0 24 24"><path d="M3.5 13.678C3.5 9.49387 7.08079 5.35907 9.59413 2.97222C10.9591 1.67593 13.0409 1.67593 14.4059 2.97222C16.9192 5.35907 20.5 9.49387 20.5 13.678C20.5 17.7804 17.2812 22 12 22C6.71878 22 3.5 17.7804 3.5 13.678Z" stroke="currentColor" stroke-width="1.5"/><path d="M16 14C16 16.2091 14.2091 18 12 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-flash" viewBox="0 0 24 24"><path d="M5.22576 11.3294L12.224 2.34651C12.7713 1.64397 13.7972 2.08124 13.7972 3.01707V9.96994C13.7972 10.5305 14.1995 10.985 14.6958 10.985H18.0996C18.8729 10.985 19.2851 12.0149 18.7742 12.6706L11.776 21.6535C11.2287 22.356 10.2028 21.9188 10.2028 20.9829V14.0301C10.2028 13.4695 9.80048 13.015 9.3042 13.015H5.90035C5.12711 13.015 4.71494 11.9851 5.22576 11.3294Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-wind" viewBox="0 0 24 24"><path d="M2 5.94145C5.5 9.37313 10.5755 7.90241 11.7324 5.94145C11.9026 5.65301 12 5.31814 12 4.96096C12 3.87795 11.1046 3 10 3C8.89543 3 8 3.87795 8 4.96096" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M17 8.92814C17 7.31097 18.1193 6 19.5 6C20.8807 6 22 7.31097 22 8.92814C22 9.6452 21.7799 10.3021 21.4146 10.8111C19.3463 14.1915 9.2764 12.9164 4 11.8563" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M13.0854 19.8873C13.2913 20.5356 13.8469 21 14.5 21C15.3284 21 16 20.2528 16 19.331C16 19.0176 15.9224 18.7244 15.7873 18.4738C14.4999 15.9925 7.99996 14.3239 2 18.7746" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M19 15.5H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-plug" viewBox="0 0 24 24"><path d="M17.854 12.16C17.471 12.6105 16.7631 12.6138 16.3165 12.1671L11.8329 7.68351C11.3862 7.23686 11.3895 6.529 11.84 6.14596L13.071 5.09939C13.9559 4.34704 15.0349 3.84824 16.2044 3.6509L16.9294 3.52858C17.614 3.41306 18.3339 3.65221 18.8475 4.16577L19.8342 5.15255C20.3478 5.66611 20.5869 6.38601 20.4714 7.07063L20.3491 7.79559C20.1518 8.9651 19.653 10.0441 18.9006 10.929L17.854 12.16Z" stroke="currentColor" stroke-width="1.5"/><path d="M19.5 4.5L21.5 2.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M2.5 21.5L4.5 19.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M6.14596 11.84C6.52901 11.3895 7.23686 11.3862 7.68351 11.8329L12.1671 16.3165C12.6138 16.7631 12.6105 17.471 12.16 17.854L10.929 18.9006C10.0441 19.653 8.9651 20.1518 7.79559 20.3491L7.07063 20.4714C6.38601 20.5869 5.66611 20.3478 5.15255 19.8342L4.16577 18.8475C3.65221 18.3339 3.41306 17.614 3.52858 16.9294L3.6509 16.2044C3.84824 15.0349 4.34704 13.9559 5.09939 13.071L6.14596 11.84Z" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 12.5L10.5 10.5M11.5 15.5L13.5 13.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-pin" viewBox="0 0 24 24"><path d="M13.6177 21.367C13.1841 21.773 12.6044 22 12.0011 22C11.3978 22 10.8182 21.773 10.3845 21.367C6.41302 17.626 1.09076 13.4469 3.68627 7.37966C5.08963 4.09916 8.45834 2 12.0011 2C15.5439 2 18.9126 4.09916 20.316 7.37966C22.9082 13.4393 17.599 17.6389 13.6177 21.367Z" stroke="currentColor" stroke-width="1.5"/><path d="M15.5 11C15.5 12.933 13.933 14.5 12 14.5C10.067 14.5 8.5 12.933 8.5 11C8.5 9.067 10.067 7.5 12 7.5C13.933 7.5 15.5 9.067 15.5 11Z" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="hi-map" viewBox="0 0 24 24"><path d="M22 10V9.21749C22 7.27787 22 6.30807 21.4142 5.7055C20.8284 5.10294 19.8856 5.10294 18 5.10294H15.9214C15.004 5.10294 14.9964 5.10116 14.1715 4.68834L10.8399 3.02114C9.44884 2.32504 8.75332 1.97699 8.01238 2.00118C7.27143 2.02537 6.59877 2.41808 5.25345 3.20351L4.02558 3.92037C3.03739 4.49729 2.54329 4.78576 2.27164 5.26564C2 5.74553 2 6.32993 2 7.49873V15.7157C2 17.2514 2 18.0193 2.34226 18.4467C2.57001 18.731 2.88916 18.9222 3.242 18.9856C3.77226 19.0808 4.42148 18.7018 5.71987 17.9437C6.60156 17.429 7.45011 16.8944 8.50487 17.0394C9.38869 17.1608 10.21 17.7185 11 18.1138" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M8 2L8 17" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M15 5V9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M18.3083 21.6835C18.0915 21.8865 17.8017 22 17.5001 22C17.1985 22 16.9087 21.8865 16.6919 21.6835C14.7063 19.813 12.0455 17.7235 13.3431 14.6898C14.0447 13.0496 15.7289 12 17.5001 12C19.2713 12 20.9555 13.0496 21.6571 14.6898C22.9531 17.7196 20.2988 19.8194 18.3083 21.6835Z" stroke="currentColor" stroke-width="1.5"/><path d="M17.625 16.5H17.5M17.75 16.5C17.75 16.6381 17.6381 16.75 17.5 16.75C17.3619 16.75 17.25 16.6381 17.25 16.5C17.25 16.3619 17.3619 16.25 17.5 16.25C17.6381 16.25 17.75 16.3619 17.75 16.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-home" viewBox="0 0 24 24"><path d="M13 13.5032H11C10.1716 13.5032 9.5 14.1748 9.5 15.0032V20.5012C9.5 21.0539 9.05114 21.5032 8.49854 21.4977C6.17337 21.4744 4.88133 21.3333 4.02513 20.4771C3 19.452 3 17.8021 3 14.5023V11.9918C3 10.3106 3 9.46999 3.3559 8.74231C3.71179 8.01463 4.37533 7.49854 5.70241 6.46637L7.70242 4.91081C9.76689 3.30511 10.7991 2.50226 12 2.50226C13.2009 2.50226 14.2331 3.30511 16.2976 4.91081L18.2976 6.46636C19.6247 7.49854 20.2882 8.01463 20.6441 8.74231C21 9.46999 21 10.3106 21 11.9918V14.5023C21 17.8021 21 19.452 19.9749 20.4771C19.1187 21.3333 17.8266 21.4744 15.5015 21.4977C14.9489 21.5032 14.5 21.0539 14.5 20.5012V15.0032C14.5 14.1748 13.8284 13.5032 13 13.5032Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-brief" viewBox="0 0 24 24"><path d="M2.00127 8.5L1.99911 13.997C1.99782 17.2979 1.99717 18.9484 3.02235 19.974C4.04754 20.9996 5.69801 20.9996 8.99895 20.9997L15 20.9998C18.2994 20.9999 19.949 21 20.9741 19.9751C21.9992 18.9502 21.9996 17.3005 22.0002 14.0012L22.0013 8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M8.49857 6.5C8.49857 5.09554 8.49857 4.39331 8.83563 3.88886C8.98154 3.67048 9.16904 3.48298 9.38743 3.33706C9.89187 3 10.5941 3 11.9986 3C13.403 3 14.1053 3 14.6097 3.33706C14.8281 3.48298 15.0156 3.67048 15.1615 3.88886C15.4986 4.39331 15.4986 5.09554 15.4986 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M3.99885 6.5L19.998 6.50016C21.1024 6.50023 21.998 7.39582 21.9981 8.5003C21.998 10.7093 20.2068 12.5005 17.9978 12.5006H5.99901C3.79005 12.5004 1.99876 10.7091 1.99866 8.50013C1.99876 7.39568 2.8944 6.50007 3.99885 6.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M9.99857 12.5V13.5C9.99857 13.965 9.99857 14.1975 10.0497 14.3882C10.1884 14.9059 10.5927 15.3102 11.1103 15.4489C11.3011 15.5 11.5336 15.5 11.9986 15.5C12.4636 15.5 12.696 15.5 12.8868 15.4489C13.4044 15.3102 13.8088 14.9059 13.9475 14.3882C13.9986 14.1975 13.9986 13.965 13.9986 13.5V12.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-crown" viewBox="0 0 24 24"><path d="M5 21H19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12.125 12.75H12M12.25 12.75C12.25 12.8881 12.1381 13 12 13C11.8619 13 11.75 12.8881 11.75 12.75C11.75 12.6119 11.8619 12.5 12 12.5C12.1381 12.5 12.25 12.6119 12.25 12.75Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M14.9152 7.61089L13.8078 5.38179C13.019 3.79393 12.6246 3 12 3C11.3754 3 10.981 3.79393 10.1922 5.38179L9.08483 7.61089C8.58107 8.62494 8.32919 9.13197 7.87976 9.24608C7.8485 9.25401 7.81689 9.26043 7.78503 9.26533C7.32682 9.3357 6.89919 8.96678 6.04393 8.22895C4.0124 6.47635 2.99663 5.60004 2.38034 5.94899C2.34045 5.97157 2.30213 5.99686 2.26565 6.02467C1.70197 6.45439 2.09541 7.74136 2.88229 10.3153L4.04783 14.1279C4.47098 15.5121 4.68255 16.2042 5.21787 16.6021C5.75318 17 6.47261 17 7.91147 17L16.0886 16.9999C17.5274 16.9999 18.2468 16.9999 18.7821 16.602C19.3175 16.2041 19.529 15.512 19.9522 14.1279L21.1177 10.3153C21.9046 7.74137 22.298 6.4544 21.7344 6.02468C21.6979 5.99687 21.6595 5.97158 21.6197 5.94899C21.0034 5.60006 19.9876 6.47636 17.9561 8.22896C17.1008 8.96679 16.6732 9.3357 16.215 9.26533C16.1831 9.26043 16.1515 9.25401 16.1202 9.24607C15.6708 9.13197 15.4189 8.62494 14.9152 7.61089Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-card" viewBox="0 0 24 24"><path d="M10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C22 6.34315 22 8.22876 22 12C22 15.7712 22 17.6569 20.8284 18.8284C19.6569 20 17.7712 20 14 20H10C6.22876 20 4.34315 20 3.17157 18.8284C2 17.6569 2 15.7712 2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M2.5 9H21.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M14 15L18 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-star" viewBox="0 0 24 24"><path d="M12.7972 2.90494C13.2554 3.57043 13.9479 4.70769 14.6514 6.04507C15.1942 7.07701 15.4657 7.59298 15.8551 7.86959C16.2444 8.14621 16.812 8.2313 17.9472 8.40149C19.5204 8.63736 20.6806 8.89214 21.3467 9.05516C21.735 9.15017 21.9976 9.50036 21.9976 9.9001C21.9976 10.1262 21.9127 10.344 21.7606 10.5113C21.0637 11.2777 20.3487 12.0836 19.4701 12.961C18.605 13.8249 18.1724 14.2569 18.0253 14.7261C17.8781 15.1954 17.9834 15.7792 18.1939 16.9469C18.3735 17.9433 18.5569 19.1306 18.6921 20.4219C18.7528 21.0024 18.2921 21.5 17.7085 21.5C17.6522 21.5 17.5967 21.4962 17.542 21.4824C17.0502 21.3578 15.919 20.7845 14.1246 19.7243C13.0722 19.1025 12.5461 18.7917 11.9993 18.7917C11.4526 18.7917 10.9265 19.1026 9.87427 19.7244C8.08025 20.7845 6.94977 21.3578 6.45797 21.4824C6.40334 21.4962 6.34784 21.5 6.29148 21.5C5.70788 21.5 5.24716 21.0024 5.30793 20.4219C5.44314 19.1306 5.6265 17.9433 5.80612 16.9469C6.01661 15.7792 6.12186 15.1954 5.97471 14.7261C5.82756 14.2569 5.395 13.8249 4.52987 12.961C3.65132 12.0836 2.93633 11.2777 2.23944 10.5113C2.08729 10.344 2.00244 10.1262 2.00244 9.9001C2.00244 9.50036 2.265 9.15017 2.65328 9.05516C3.31945 8.89214 4.4796 8.63736 6.05284 8.40149C7.18801 8.2313 7.75559 8.14621 8.14498 7.86958C8.53437 7.59295 8.80577 7.07698 9.34859 6.04505C10.0521 4.70768 10.7445 3.57044 11.2026 2.90495C11.3825 2.64364 11.6827 2.5 11.9999 2.5C12.3171 2.5 12.6173 2.64364 12.7972 2.90494Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-tag" viewBox="0 0 24 24"><path d="M17.2426 6.24264L13.7071 2.70711C13.2544 2.25435 12.6403 2 12 2C11.3597 2 10.7456 2.25435 10.2929 2.70711L6.75736 6.24264C5.89027 7.10973 5.45672 7.54328 5.22836 8.09459C5 8.6459 5 9.25903 5 10.4853V16C5 18.8284 5 20.2426 5.87868 21.1213C6.75736 22 8.17157 22 11 22H13C15.8284 22 17.2426 22 18.1213 21.1213C19 20.2426 19 18.8284 19 16V10.4853C19 9.25903 19 8.6459 18.7716 8.09459C18.5433 7.54328 18.1097 7.10973 17.2426 6.24264Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12.25 7H12M12.5 7C12.5 7.27614 12.2761 7.5 12 7.5C11.7239 7.5 11.5 7.27614 11.5 7C11.5 6.72386 11.7239 6.5 12 6.5C12.2761 6.5 12.5 6.72386 12.5 7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M14.5 13L9.5 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M9.875 13.25H9.75M10 13.25C10 13.3881 9.88807 13.5 9.75 13.5C9.61193 13.5 9.5 13.3881 9.5 13.25C9.5 13.1119 9.61193 13 9.75 13C9.88807 13 10 13.1119 10 13.25Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M14.375 17.75H14.25M14.5 17.75C14.5 17.8881 14.3881 18 14.25 18C14.1119 18 14 17.8881 14 17.75C14 17.6119 14.1119 17.5 14.25 17.5C14.3881 17.5 14.5 17.6119 14.5 17.75Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-news" viewBox="0 0 24 24"><path d="M10.5 8H18.5M10.5 12H13M18.5 12H16M10.5 16H13M18.5 16H16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M7 7.5H6C4.11438 7.5 3.17157 7.5 2.58579 8.08579C2 8.67157 2 9.61438 2 11.5V18C2 19.3807 3.11929 20.5 4.5 20.5C5.88071 20.5 7 19.3807 7 18V7.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M16 3.5H11C10.07 3.5 9.60504 3.5 9.22354 3.60222C8.18827 3.87962 7.37962 4.68827 7.10222 5.72354C7 6.10504 7 6.57003 7 7.5V18C7 19.3807 5.88071 20.5 4.5 20.5H16C18.8284 20.5 20.2426 20.5 21.1213 19.6213C22 18.7426 22 17.3284 22 14.5V9.5C22 6.67157 22 5.25736 21.1213 4.37868C20.2426 3.5 18.8284 3.5 16 3.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-hand" viewBox="0 0 24 24"><path d="M2 7H4.86503C5.59174 7 6.28868 6.64031 6.80255 6.00005C7.53643 5.08565 8.62195 4.76636 9.60655 5.17529L11 5.75402M2 15.9668H3.62068C4.78017 15.9668 5.35991 15.9668 5.90812 16.1213C5.93477 16.1288 5.96134 16.1366 5.98782 16.1446C6.53259 16.3101 7.01496 16.6209 7.97971 17.2427C9.86787 18.4596 10.812 19.0681 11.8407 18.994C11.8892 18.9905 11.9376 18.9858 11.9859 18.9801C13.0096 18.8577 13.8119 18.0821 15.4166 16.5308L17 15" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M22 7.23384H19.4832C18.4174 7.23384 17.6649 6.65468 16.9003 5.88258C16.4051 5.38247 15.7731 5.08772 15.1088 5.04713C14.366 5.00175 13.5053 4.93785 12.784 5.13601C11.9811 5.35656 11.451 5.96063 10.8902 6.59196L9.44309 8.22111C8.8523 8.88621 8.8523 9.96455 9.44309 10.6297C9.953 11.2037 10.7519 11.2928 11.3519 10.8424C11.7837 10.5184 12.2743 9.99506 12.7831 9.83025C13.3557 9.64476 13.7109 10.0615 14.0354 10.4999L16.3556 13.6344C17.2167 14.7976 17.6472 15.3793 18.2358 15.6896C18.8244 16 19.4969 16 20.842 16H22" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-call" viewBox="0 0 24 24"><path d="M8.04253 9.89057L8.32962 9.54607C9.13196 8.58326 9.53312 8.10186 9.67708 7.56536C9.79932 7.10976 9.79165 6.62904 9.65494 6.17757C9.49394 5.64593 9.07762 5.17757 8.24498 4.24085C7.64122 3.56162 7.33933 3.222 6.97835 3.09096C6.67272 2.98002 6.33952 2.97023 6.0279 3.06303C5.65985 3.17264 5.33854 3.49395 4.69593 4.13656L3.87514 4.95736C3.42449 5.408 3.19917 5.63332 3.08405 5.94695C2.96892 6.26057 2.99192 6.54106 3.03791 7.10204C3.64253 14.477 9.52318 20.3577 16.8981 20.9623C17.4591 21.0083 17.7396 21.0313 18.0532 20.9161C18.3669 20.801 18.5922 20.5757 19.0428 20.125L19.8636 19.3043C20.5062 18.6616 20.8275 18.3403 20.9371 17.9723C21.03 17.6607 21.0202 17.3275 20.9092 17.0218C20.7782 16.6608 20.4386 16.359 19.7593 15.7552C18.8226 14.9226 18.3542 14.5062 17.8226 14.3452C17.3711 14.2085 16.8904 14.2009 16.4348 14.3231C15.8983 14.4671 15.4169 14.8682 14.4541 15.6706L14.1096 15.9577C11.2048 14.9894 9.00786 12.7866 8.04253 9.89057Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-cal" viewBox="0 0 24 24"><path d="M16 2V6M8 2V6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 4H11C7.22876 4 5.34315 4 4.17157 5.17157C3 6.34315 3 8.22876 3 12V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C21 19.6569 21 17.7712 21 14V12C21 8.22876 21 6.34315 19.8284 5.17157C18.6569 4 16.7712 4 13 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M3 10H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12.1258 14H12.0008M12.1258 18H12.0008M7.625 14H7.5M7.625 18H7.5M16.625 14H16.5M12.2508 14C12.2508 14.1381 12.1389 14.25 12.0008 14.25C11.8628 14.25 11.7508 14.1381 11.7508 14C11.7508 13.8619 11.8628 13.75 12.0008 13.75C12.1389 13.75 12.2508 13.8619 12.2508 14ZM12.2508 18C12.2508 18.1381 12.1389 18.25 12.0008 18.25C11.8628 18.25 11.7508 18.1381 11.7508 18C11.7508 17.8619 11.8628 17.75 12.0008 17.75C12.1389 17.75 12.2508 17.8619 12.2508 18ZM7.75 14C7.75 14.1381 7.63807 14.25 7.5 14.25C7.36193 14.25 7.25 14.1381 7.25 14C7.25 13.8619 7.36193 13.75 7.5 13.75C7.63807 13.75 7.75 13.8619 7.75 14ZM7.75 18C7.75 18.1381 7.63807 18.25 7.5 18.25C7.36193 18.25 7.25 18.1381 7.25 18C7.25 17.8619 7.36193 17.75 7.5 17.75C7.63807 17.75 7.75 17.8619 7.75 18ZM16.75 14C16.75 14.1381 16.6381 14.25 16.5 14.25C16.3619 14.25 16.25 14.1381 16.25 14C16.25 13.8619 16.3619 13.75 16.5 13.75C16.6381 13.75 16.75 13.8619 16.75 14Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-google" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M12 12H17C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C13.3807 7 14.6307 7.55964 15.5355 8.46447" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-yelp" viewBox="0 0 24 24"><path d="M4.12036 12.4964C4.04128 12.9424 4 13.4016 4 13.8706C4 14.0467 4.00582 14.2215 4.01729 14.3947C4.07032 15.196 4.09684 15.5966 4.48615 15.8616C4.87546 16.1266 5.31812 15.9796 6.20344 15.6856L7.01387 15.4165C8.97989 14.7635 9.9629 14.4371 9.999 13.7774C10.0351 13.1177 9.0937 12.6838 7.21089 11.8161L6.43359 11.4579C5.58593 11.0673 5.16209 10.872 4.74624 11.092C4.33039 11.3121 4.26038 11.7069 4.12036 12.4964Z" stroke="currentColor" stroke-width="1.5"/><path d="M18.3226 12.3175L17.8514 12.4325C15.6225 12.976 14.5081 13.2477 14.1126 12.7022C13.7172 12.1567 14.3882 11.2734 15.7304 9.50673L16.0116 9.13657C16.5779 8.39106 16.8611 8.0183 17.3493 8.00073C17.8375 7.98316 18.1043 8.28322 18.6379 8.88333C18.972 9.25917 19.2681 9.66625 19.5205 10.0993C19.9195 10.7838 20.1189 11.1261 19.9252 11.55C19.7315 11.974 19.2619 12.0885 18.3226 12.3175Z" stroke="currentColor" stroke-width="1.5"/><path d="M17.9396 19.0994C18.151 18.8207 18.3454 18.5254 18.5211 18.2155C18.8996 17.5481 19.0889 17.2144 18.9594 16.7711C18.9548 16.7555 18.9475 16.7327 18.9421 16.7173C18.7899 16.2831 18.3954 16.1382 17.6062 15.8483C15.5491 15.0927 14.5206 14.7149 14.136 15.2526C14.1208 15.2738 14.1065 15.2956 14.093 15.3181C13.7491 15.8892 14.38 16.8711 15.6419 18.835C16.126 19.5884 16.3681 19.9651 16.7838 19.9976C16.7989 19.9988 16.8212 19.9998 16.8364 19.9999C17.2531 20.0048 17.4819 19.703 17.9396 19.0994Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 20.0769V19.7791C12 17.4378 12 16.2671 11.4149 16.0354C10.8297 15.8037 10.1812 16.7175 8.88425 18.5453L8.71842 18.779C8.18681 19.5281 7.92101 19.9027 8.02063 20.3724C8.12025 20.842 8.45068 21.0111 9.11153 21.3494C9.48102 21.5385 9.86765 21.6924 10.2681 21.8074C10.9721 22.0096 11.3241 22.1107 11.662 21.8143C12 21.518 12 21.0376 12 20.0769Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.88181V6.56448C12 9.37709 12 10.7834 11.2225 10.9794C10.4449 11.1754 9.64981 9.96947 8.05961 7.55768L6.63268 5.39351C6.14664 4.65636 5.90363 4.28779 6.03558 3.88126C6.16753 3.47473 6.54261 3.30734 7.29276 2.97255C8.10685 2.60923 8.98397 2.32844 9.89413 2.15407C10.7749 1.98534 11.2153 1.90097 11.6076 2.19068C12 2.4804 12 2.94753 12 3.88181Z" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="hi-shield" viewBox="0 0 24 24"><path d="M18.7088 3.49534C16.8165 2.55382 14.5009 2 12 2C9.4991 2 7.1835 2.55382 5.29116 3.49534C4.36318 3.95706 3.89919 4.18792 3.4496 4.91378C3 5.63965 3 6.34248 3 7.74814V11.2371C3 16.9205 7.54236 20.0804 10.173 21.4338C10.9067 21.8113 11.2735 22 12 22C12.7265 22 13.0933 21.8113 13.8269 21.4338C16.4576 20.0804 21 16.9205 21 11.2371L21 7.74814C21 6.34249 21 5.63966 20.5504 4.91378C20.1008 4.18791 19.6368 3.95706 18.7088 3.49534Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-quote" viewBox="0 0 24 24"><path d="M14 16C14 14.1144 14 13.1716 14.5858 12.5858C15.1716 12 16.1144 12 18 12C19.8856 12 20.8284 12 21.4142 12.5858C22 13.1716 22 14.1144 22 16C22 17.8856 22 18.8284 21.4142 19.4142C20.8284 20 19.8856 20 18 20C16.1144 20 15.1716 20 14.5858 19.4142C14 18.8284 14 17.8856 14 16Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 16V11.8626C14 8.19569 16.5157 5.08584 20 4" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M2 16C2 14.1144 2 13.1716 2.58579 12.5858C3.17157 12 4.11438 12 6 12C7.88562 12 8.82843 12 9.41421 12.5858C10 13.1716 10 14.1144 10 16C10 17.8856 10 18.8284 9.41421 19.4142C8.82843 20 7.88562 20 6 20C4.11438 20 3.17157 20 2.58579 19.4142C2 18.8284 2 17.8856 2 16Z" stroke="currentColor" stroke-width="1.5"/><path d="M2 16V11.8626C2 8.19569 4.51571 5.08584 8 4" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></symbol>
+  <symbol id="hi-badge" viewBox="0 0 24 24"><path d="M18.9905 19H19M18.9905 19C18.3678 19.6175 17.2393 19.4637 16.4479 19.4637C15.4765 19.4637 15.0087 19.6537 14.3154 20.347C13.7251 20.9374 12.9337 22 12 22C11.0663 22 10.2749 20.9374 9.68457 20.347C8.99128 19.6537 8.52349 19.4637 7.55206 19.4637C6.76068 19.4637 5.63218 19.6175 5.00949 19C4.38181 18.3776 4.53628 17.2444 4.53628 16.4479C4.53628 15.4414 4.31616 14.9786 3.59938 14.2618C2.53314 13.1956 2.00002 12.6624 2 12C2.00001 11.3375 2.53312 10.8044 3.59935 9.73817C4.2392 9.09832 4.53628 8.46428 4.53628 7.55206C4.53628 6.76065 4.38249 5.63214 5 5.00944C5.62243 4.38178 6.7556 4.53626 7.55208 4.53626C8.46427 4.53626 9.09832 4.2392 9.73815 3.59937C10.8044 2.53312 11.3375 2 12 2C12.6625 2 13.1956 2.53312 14.2618 3.59937C14.9015 4.23907 15.5355 4.53626 16.4479 4.53626C17.2393 4.53626 18.3679 4.38247 18.9906 5C19.6182 5.62243 19.4637 6.75559 19.4637 7.55206C19.4637 8.55858 19.6839 9.02137 20.4006 9.73817C21.4669 10.8044 22 11.3375 22 12C22 12.6624 21.4669 13.1956 20.4006 14.2618C19.6838 14.9786 19.4637 15.4414 19.4637 16.4479C19.4637 17.2444 19.6182 18.3776 18.9905 19Z" stroke="currentColor" stroke-width="1.5"/><path d="M9 12.8929C9 12.8929 10.2 13.5447 10.8 14.5C10.8 14.5 12.6 10.75 15 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ============================== S1 FloatingNav ============================== -->
+<header class="fnav">
+  <nav class="pill" aria-label="Main">
+    <a class="wordmark" href="homepage-v0.3.html#top" aria-label="Superior Comfort Heating &amp; Cooling, home"><img class="logo" src="img/logo.png" alt="" width="504" height="392"></a>
+    <ul class="nav-links nl-wide">
+      <li class="has-dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-serv"><span>Services</span><svg class="i dd-chev" aria-hidden="true"><use href="#hi-down"/></svg></button><div class="dd dd--wide" id="dd-serv" hidden><div class="mega"><ul class="mega-tabs"><li><a class="mega-tab is-on" href="air-conditioning.html" data-pane="mp-air-conditioning"><span class="ic-sq"><svg class="i" aria-hidden="true"><use href="#hi-snow"/></svg></span><span class="mega-tl">Air Conditioning</span><svg class="i mega-chev" aria-hidden="true"><use href="#hi-right"/></svg></a></li><li><a class="mega-tab" href="heating.html" data-pane="mp-heating"><span class="ic-sq"><svg class="i" aria-hidden="true"><use href="#hi-fire"/></svg></span><span class="mega-tl">Heating</span><svg class="i mega-chev" aria-hidden="true"><use href="#hi-right"/></svg></a></li><li><a class="mega-tab" href="plumbing.html" data-pane="mp-plumbing"><span class="ic-sq"><svg class="i" aria-hidden="true"><use href="#hi-drop"/></svg></span><span class="mega-tl">Plumbing</span><svg class="i mega-chev" aria-hidden="true"><use href="#hi-right"/></svg></a></li><li><a class="mega-tab" href="electrical.html" data-pane="mp-electrical"><span class="ic-sq"><svg class="i" aria-hidden="true"><use href="#hi-flash"/></svg></span><span class="mega-tl">Electrical</span><svg class="i mega-chev" aria-hidden="true"><use href="#hi-right"/></svg></a></li><li><a class="mega-tab" href="air-quality.html" data-pane="mp-air-quality"><span class="ic-sq"><svg class="i" aria-hidden="true"><use href="#hi-wind"/></svg></span><span class="mega-tl">Air Quality</span><svg class="i mega-chev" aria-hidden="true"><use href="#hi-right"/></svg></a></li><li><a class="mega-tab" href="generators.html" data-pane="mp-generators"><span class="ic-sq"><svg class="i" aria-hidden="true"><use href="#hi-plug"/></svg></span><span class="mega-tl">Generators</span><svg class="i mega-chev" aria-hidden="true"><use href="#hi-right"/></svg></a></li></ul><div class="mega-panes"><div class="mega-pane is-on" id="mp-air-conditioning"><div class="mega-ph"><p class="mega-h">Air Conditioning</p><a class="mega-all" href="air-conditioning.html">All air conditioning services<svg class="i" aria-hidden="true"><use href="#hi-right"/></svg></a></div><div class="mega-body"><div class="mega-grp"><ul><li><a class="mega-link" href="air-conditioning.html">AC Repair</a></li><li><a class="mega-link" href="air-conditioning.html">AC Installation</a></li><li><a class="mega-link" href="air-conditioning.html">AC Maintenance</a></li></ul></div><div class="mega-grp"><p class="mega-sub">Indoor air quality</p><ul><li><a class="mega-link" href="air-quality.html">Humidifier</a></li><li><a class="mega-link" href="air-quality.html">Duct Cleaning</a></li><li><a class="mega-link" href="air-quality.html">Air Purifier</a></li></ul></div><div class="mega-grp"><p class="mega-sub">Heat Pumps</p><ul><li><a class="mega-link" href="heating.html">Heat Pump Repair</a></li><li><a class="mega-link" href="heating.html">Heat Pump Replacement</a></li></ul></div><div class="mega-grp"><ul><li><a class="mega-link" href="heating.html">Thermostats</a></li></ul></div></div></div><div class="mega-pane" id="mp-heating"><div class="mega-ph"><p class="mega-h">Heating</p><a class="mega-all" href="heating.html">All heating services<svg class="i" aria-hidden="true"><use href="#hi-right"/></svg></a></div><div class="mega-body"><div class="mega-grp"><p class="mega-sub">Furnaces</p><ul><li><a class="mega-link" href="heating.html">Furnace Installation</a></li><li><a class="mega-link" href="heating.html">Furnace Repair</a></li><li><a class="mega-link" href="heating.html">Furnace Maintenance</a></li></ul></div><div class="mega-grp"><p class="mega-sub">Heat Pumps</p><ul><li><a class="mega-link" href="heating.html">Heat Pump Repair</a></li><li><a class="mega-link" href="heating.html">Heat Pump Replacement</a></li></ul></div><div class="mega-grp"><p class="mega-sub">Indoor air quality</p><ul><li><a class="mega-link" href="air-quality.html">Humidifier</a></li><li><a class="mega-link" href="air-quality.html">Duct Cleaning</a></li><li><a class="mega-link" href="air-quality.html">Air Purifier</a></li></ul></div><div class="mega-grp"><ul><li><a class="mega-link" href="heating.html">Thermostats</a></li></ul></div></div></div><div class="mega-pane" id="mp-plumbing"><div class="mega-ph"><p class="mega-h">Plumbing</p><a class="mega-all" href="plumbing.html">All plumbing services<svg class="i" aria-hidden="true"><use href="#hi-right"/></svg></a></div><div class="mega-body"><div class="mega-grp"><ul><li><a class="mega-link" href="plumbing.html">Drain Cleaning</a></li><li><a class="mega-link" href="plumbing.html">Bathroom Plumbing</a></li><li><a class="mega-link" href="plumbing.html">Kitchen Plumbing Services</a></li><li><a class="mega-link" href="plumbing.html">Garbage Disposals</a></li><li><a class="mega-link" href="plumbing.html">Leak Detection &amp; Repair</a></li><li><a class="mega-link" href="plumbing.html">Slab Leak Detection</a></li><li><a class="mega-link" href="plumbing.html">Pipe Lining</a></li><li><a class="mega-link" href="plumbing.html">Sump Pump Services</a></li><li><a class="mega-link" href="plumbing.html">Trenchless Sewer Line Replacement</a></li></ul></div><div class="mega-grp"><p class="mega-sub">Water Heaters</p><ul><li><a class="mega-link" href="plumbing.html">Water Heater Repair</a></li><li><a class="mega-link" href="plumbing.html">Water Heater Installation</a></li><li><a class="mega-link" href="plumbing.html">Water Heater Maintenance</a></li><li><a class="mega-link" href="plumbing.html">Tankless Water Heater</a></li></ul></div></div></div><div class="mega-pane" id="mp-electrical"><div class="mega-ph"><p class="mega-h">Electrical</p><a class="mega-all" href="electrical.html">All electrical services<svg class="i" aria-hidden="true"><use href="#hi-right"/></svg></a></div><div class="mega-body"><div class="mega-grp"><ul><li><a class="mega-link" href="electrical.html">Electrical Repair</a></li><li><a class="mega-link" href="electrical.html">Electrical Installation</a></li><li><a class="mega-link" href="electrical.html">Electrical Panels</a></li><li><a class="mega-link" href="electrical.html">Whole Home Rewiring</a></li><li><a class="mega-link" href="electrical.html">Lighting</a></li><li><a class="mega-link" href="electrical.html">Surge Protection</a></li><li><a class="mega-link" href="electrical.html">Circuit Breakers</a></li><li><a class="mega-link" href="electrical.html">EV Chargers</a></li></ul></div></div></div><div class="mega-pane" id="mp-air-quality"><div class="mega-ph"><p class="mega-h">Air Quality</p><a class="mega-all" href="air-quality.html">All air quality services<svg class="i" aria-hidden="true"><use href="#hi-right"/></svg></a></div><div class="mega-body"><div class="mega-grp"><ul><li><a class="mega-link" href="air-quality.html">Humidifier</a></li><li><a class="mega-link" href="air-quality.html">Duct Cleaning</a></li><li><a class="mega-link" href="air-quality.html">Air Purifier</a></li></ul></div></div></div><div class="mega-pane" id="mp-generators"><div class="mega-ph"><p class="mega-h">Generators</p><a class="mega-all" href="generators.html">Generator services<svg class="i" aria-hidden="true"><use href="#hi-right"/></svg></a></div><div class="mega-body"></div></div></div><aside class="mega-cta" aria-label="Need help now"><p class="mega-cta-h">Something broken right now?</p><a class="btn btn--ember btn-block" href="#contact" data-contact="phone" data-prefix="Call "><svg class="i" aria-hidden="true"><use href="#hi-call"/></svg><span data-v class="nowrap"></span></a><a class="mega-cta-l" href="#book"><svg class="i" aria-hidden="true"><use href="#hi-cal"/></svg>Request a visit</a><a class="mega-cta-l" href="homepage-v0.3.html#services">See all six services on this page</a></aside></div></div></li>
+      <li class="has-dd has-dd--rel"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-area"><span>Service areas</span><svg class="i dd-chev" aria-hidden="true"><use href="#hi-down"/></svg></button><div class="dd dd--areas" id="dd-area" hidden><div class="dd-head"><svg class="i" aria-hidden="true"><use href="#hi-pin"/></svg><p class="dd-ht">Towns we serve</p><span class="dd-count">18 towns</span></div><ul class="town-chips"><li><a class="chip-town" href="service-areas.html">Allen Park</a></li><li><a class="chip-town" href="service-areas.html">Brownstown</a></li><li><a class="chip-town" href="service-areas.html">Carleton</a></li><li><a class="chip-town" href="service-areas.html">Downriver</a></li><li><a class="chip-town" href="service-areas.html">Flat Rock</a></li><li><a class="chip-town" href="service-areas.html">Gibraltar</a></li><li><a class="chip-town" href="service-areas.html">Grosse Ile</a></li><li><a class="chip-town" href="service-areas.html">Lincoln Park</a></li><li><a class="chip-town" href="service-areas.html">New Boston / Huron Township</a></li><li><a class="chip-town" href="service-areas.html">Newport</a></li><li><a class="chip-town" href="service-areas.html">Riverview</a></li><li><a class="chip-town" href="service-areas.html">Rockwood</a></li><li><a class="chip-town" href="service-areas.html">Romulus</a></li><li><a class="chip-town" href="service-areas.html">Southgate</a></li><li><a class="chip-town" href="service-areas.html">Taylor</a></li><li><a class="chip-town" href="service-areas.html">Trenton</a></li><li><a class="chip-town" href="service-areas.html">Woodhaven</a></li><li><a class="chip-town" href="service-areas.html">Wyandotte</a></li></ul><div class="dd-foot2"><span class="dd-base"><svg class="i" aria-hidden="true"><use href="#hi-home"/></svg>Based in Flat Rock since 2007</span><a class="mega-all" href="homepage-v0.3.html#areas">See service areas<svg class="i" aria-hidden="true"><use href="#hi-right"/></svg></a></div></div></li>
+      <li class="has-dd has-dd--rel"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-about"><span>About</span><svg class="i dd-chev" aria-hidden="true"><use href="#hi-down"/></svg></button><div class="dd dd--about" id="dd-about" hidden><div class="ab-cols"><div class="ab-grp"><p class="mega-sub">Company</p><ul><li><a class="ab-row" href="about.html"><span class="ic-sq"><svg class="i" aria-hidden="true"><use href="#hi-home"/></svg></span>About Superior Comfort</a></li><li><a class="ab-row" href="join-our-team.html"><span class="ic-sq"><svg class="i" aria-hidden="true"><use href="#hi-brief"/></svg></span>Join Our Team</a></li><li><a class="ab-row" href="local-affiliates.html"><span class="ic-sq"><svg class="i" aria-hidden="true"><use href="#hi-hand"/></svg></span>Local Affiliates</a></li><li><a class="ab-row" href="blog.html"><span class="ic-sq"><svg class="i" aria-hidden="true"><use href="#hi-news"/></svg></span>Blog</a></li></ul></div><div class="ab-grp"><p class="mega-sub">For homeowners</p><ul><li><a class="ab-row" href="comfy-club.html"><span class="ic-sq"><svg class="i" aria-hidden="true"><use href="#hi-crown"/></svg></span>Comfy Club</a></li><li><a class="ab-row" href="homepage-v0.3.html#prices"><span class="ic-sq"><svg class="i" aria-hidden="true"><use href="#hi-card"/></svg></span>Financing</a></li><li><a class="ab-row" href="specials.html"><span class="ic-sq"><svg class="i" aria-hidden="true"><use href="#hi-tag"/></svg></span>Specials</a></li><li><a class="ab-row" href="reviews.html"><span class="ic-sq"><svg class="i" aria-hidden="true"><use href="#hi-star"/></svg></span>Reviews</a></li><li><a class="ab-row" href="contact.html"><span class="ic-sq"><svg class="i" aria-hidden="true"><use href="#hi-call"/></svg></span>Contact Us</a></li></ul></div></div></div></li>
+      <li><a href="contact.html"><span>Contact</span></a></li>
+    </ul>
+    <a class="nav-call" href="#contact" data-contact="phone"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span data-v></span></a>
+    <a class="btn btn--cream nav-cta" href="#book">Request a visit<span class="chip" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg><svg class="i"><use href="#i-arrow"/></svg></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg class="i i-md" aria-hidden="true"><use href="#i-menu"/></svg><span class="sr-only menu-l">Menu</span></button>
+  </nav>
+  <div class="menu-panel" id="site-menu" hidden>
+    <ul class="mm-top">
+      <li><button class="mm-btn mm-btn--1" type="button" aria-expanded="false" aria-controls="mm-6"><span class="mm-bl">Services</span><svg class="i mm-chev" aria-hidden="true"><use href="#hi-down"/></svg></button><div class="mm-sub mm-sub--1" id="mm-6" hidden><ul class="mm-cats"><li><button class="mm-btn mm-btn--2" type="button" aria-expanded="false" aria-controls="mm-1"><span class="ic-sq ic-sq--s"><svg class="i" aria-hidden="true"><use href="#hi-snow"/></svg></span><span class="mm-bl">Air Conditioning</span><svg class="i mm-chev" aria-hidden="true"><use href="#hi-down"/></svg></button><div class="mm-sub mm-sub--2" id="mm-1" hidden><ul class="mm-list"><li><a class="mm-link mm-link--all" href="air-conditioning.html">All air conditioning services</a></li></ul><ul class="mm-list"><li><a class="mm-link" href="air-conditioning.html">AC Repair</a></li><li><a class="mm-link" href="air-conditioning.html">AC Installation</a></li><li><a class="mm-link" href="air-conditioning.html">AC Maintenance</a></li></ul><p class="mm-sublbl">Indoor air quality</p><ul class="mm-list"><li><a class="mm-link" href="air-quality.html">Humidifier</a></li><li><a class="mm-link" href="air-quality.html">Duct Cleaning</a></li><li><a class="mm-link" href="air-quality.html">Air Purifier</a></li></ul><p class="mm-sublbl">Heat Pumps</p><ul class="mm-list"><li><a class="mm-link" href="heating.html">Heat Pump Repair</a></li><li><a class="mm-link" href="heating.html">Heat Pump Replacement</a></li></ul><ul class="mm-list"><li><a class="mm-link" href="heating.html">Thermostats</a></li></ul></div></li><li><button class="mm-btn mm-btn--2" type="button" aria-expanded="false" aria-controls="mm-2"><span class="ic-sq ic-sq--s"><svg class="i" aria-hidden="true"><use href="#hi-fire"/></svg></span><span class="mm-bl">Heating</span><svg class="i mm-chev" aria-hidden="true"><use href="#hi-down"/></svg></button><div class="mm-sub mm-sub--2" id="mm-2" hidden><ul class="mm-list"><li><a class="mm-link mm-link--all" href="heating.html">All heating services</a></li></ul><p class="mm-sublbl">Furnaces</p><ul class="mm-list"><li><a class="mm-link" href="heating.html">Furnace Installation</a></li><li><a class="mm-link" href="heating.html">Furnace Repair</a></li><li><a class="mm-link" href="heating.html">Furnace Maintenance</a></li></ul><p class="mm-sublbl">Heat Pumps</p><ul class="mm-list"><li><a class="mm-link" href="heating.html">Heat Pump Repair</a></li><li><a class="mm-link" href="heating.html">Heat Pump Replacement</a></li></ul><p class="mm-sublbl">Indoor air quality</p><ul class="mm-list"><li><a class="mm-link" href="air-quality.html">Humidifier</a></li><li><a class="mm-link" href="air-quality.html">Duct Cleaning</a></li><li><a class="mm-link" href="air-quality.html">Air Purifier</a></li></ul><ul class="mm-list"><li><a class="mm-link" href="heating.html">Thermostats</a></li></ul></div></li><li><button class="mm-btn mm-btn--2" type="button" aria-expanded="false" aria-controls="mm-3"><span class="ic-sq ic-sq--s"><svg class="i" aria-hidden="true"><use href="#hi-drop"/></svg></span><span class="mm-bl">Plumbing</span><svg class="i mm-chev" aria-hidden="true"><use href="#hi-down"/></svg></button><div class="mm-sub mm-sub--2" id="mm-3" hidden><ul class="mm-list"><li><a class="mm-link mm-link--all" href="plumbing.html">All plumbing services</a></li></ul><ul class="mm-list"><li><a class="mm-link" href="plumbing.html">Drain Cleaning</a></li><li><a class="mm-link" href="plumbing.html">Bathroom Plumbing</a></li><li><a class="mm-link" href="plumbing.html">Kitchen Plumbing Services</a></li><li><a class="mm-link" href="plumbing.html">Garbage Disposals</a></li><li><a class="mm-link" href="plumbing.html">Leak Detection &amp; Repair</a></li><li><a class="mm-link" href="plumbing.html">Slab Leak Detection</a></li><li><a class="mm-link" href="plumbing.html">Pipe Lining</a></li><li><a class="mm-link" href="plumbing.html">Sump Pump Services</a></li><li><a class="mm-link" href="plumbing.html">Trenchless Sewer Line Replacement</a></li></ul><p class="mm-sublbl">Water Heaters</p><ul class="mm-list"><li><a class="mm-link" href="plumbing.html">Water Heater Repair</a></li><li><a class="mm-link" href="plumbing.html">Water Heater Installation</a></li><li><a class="mm-link" href="plumbing.html">Water Heater Maintenance</a></li><li><a class="mm-link" href="plumbing.html">Tankless Water Heater</a></li></ul></div></li><li><button class="mm-btn mm-btn--2" type="button" aria-expanded="false" aria-controls="mm-4"><span class="ic-sq ic-sq--s"><svg class="i" aria-hidden="true"><use href="#hi-flash"/></svg></span><span class="mm-bl">Electrical</span><svg class="i mm-chev" aria-hidden="true"><use href="#hi-down"/></svg></button><div class="mm-sub mm-sub--2" id="mm-4" hidden><ul class="mm-list"><li><a class="mm-link mm-link--all" href="electrical.html">All electrical services</a></li></ul><ul class="mm-list"><li><a class="mm-link" href="electrical.html">Electrical Repair</a></li><li><a class="mm-link" href="electrical.html">Electrical Installation</a></li><li><a class="mm-link" href="electrical.html">Electrical Panels</a></li><li><a class="mm-link" href="electrical.html">Whole Home Rewiring</a></li><li><a class="mm-link" href="electrical.html">Lighting</a></li><li><a class="mm-link" href="electrical.html">Surge Protection</a></li><li><a class="mm-link" href="electrical.html">Circuit Breakers</a></li><li><a class="mm-link" href="electrical.html">EV Chargers</a></li></ul></div></li><li><button class="mm-btn mm-btn--2" type="button" aria-expanded="false" aria-controls="mm-5"><span class="ic-sq ic-sq--s"><svg class="i" aria-hidden="true"><use href="#hi-wind"/></svg></span><span class="mm-bl">Air Quality</span><svg class="i mm-chev" aria-hidden="true"><use href="#hi-down"/></svg></button><div class="mm-sub mm-sub--2" id="mm-5" hidden><ul class="mm-list"><li><a class="mm-link mm-link--all" href="air-quality.html">All air quality services</a></li></ul><ul class="mm-list"><li><a class="mm-link" href="air-quality.html">Humidifier</a></li><li><a class="mm-link" href="air-quality.html">Duct Cleaning</a></li><li><a class="mm-link" href="air-quality.html">Air Purifier</a></li></ul></div></li><li><a class="mm-btn mm-btn--2" href="generators.html"><span class="ic-sq ic-sq--s"><svg class="i" aria-hidden="true"><use href="#hi-plug"/></svg></span><span class="mm-bl">Generators</span><svg class="i mm-chev" aria-hidden="true"><use href="#hi-right"/></svg></a></li></ul><ul class="mm-list"><li><a class="mm-link mm-link--all" href="homepage-v0.3.html#services">See all six services on this page</a></li></ul></div></li>
+      <li><button class="mm-btn mm-btn--1" type="button" aria-expanded="false" aria-controls="mm-7"><span class="mm-bl">Service areas</span><svg class="i mm-chev" aria-hidden="true"><use href="#hi-down"/></svg></button><div class="mm-sub mm-sub--1" id="mm-7" hidden><ul class="town-chips town-chips--m"><li><a class="chip-town" href="service-areas.html">Allen Park</a></li><li><a class="chip-town" href="service-areas.html">Brownstown</a></li><li><a class="chip-town" href="service-areas.html">Carleton</a></li><li><a class="chip-town" href="service-areas.html">Downriver</a></li><li><a class="chip-town" href="service-areas.html">Flat Rock</a></li><li><a class="chip-town" href="service-areas.html">Gibraltar</a></li><li><a class="chip-town" href="service-areas.html">Grosse Ile</a></li><li><a class="chip-town" href="service-areas.html">Lincoln Park</a></li><li><a class="chip-town" href="service-areas.html">New Boston / Huron Township</a></li><li><a class="chip-town" href="service-areas.html">Newport</a></li><li><a class="chip-town" href="service-areas.html">Riverview</a></li><li><a class="chip-town" href="service-areas.html">Rockwood</a></li><li><a class="chip-town" href="service-areas.html">Romulus</a></li><li><a class="chip-town" href="service-areas.html">Southgate</a></li><li><a class="chip-town" href="service-areas.html">Taylor</a></li><li><a class="chip-town" href="service-areas.html">Trenton</a></li><li><a class="chip-town" href="service-areas.html">Woodhaven</a></li><li><a class="chip-town" href="service-areas.html">Wyandotte</a></li></ul><ul class="mm-list"><li><a class="mm-link mm-link--all" href="homepage-v0.3.html#areas">See service areas on this page</a></li></ul></div></li>
+      <li><button class="mm-btn mm-btn--1" type="button" aria-expanded="false" aria-controls="mm-8"><span class="mm-bl">About</span><svg class="i mm-chev" aria-hidden="true"><use href="#hi-down"/></svg></button><div class="mm-sub mm-sub--1" id="mm-8" hidden><p class="mm-sublbl">Company</p><ul class="mm-list"><li><a class="ab-row ab-row--m" href="about.html"><span class="ic-sq ic-sq--s"><svg class="i" aria-hidden="true"><use href="#hi-home"/></svg></span>About Superior Comfort</a></li><li><a class="ab-row ab-row--m" href="join-our-team.html"><span class="ic-sq ic-sq--s"><svg class="i" aria-hidden="true"><use href="#hi-brief"/></svg></span>Join Our Team</a></li><li><a class="ab-row ab-row--m" href="local-affiliates.html"><span class="ic-sq ic-sq--s"><svg class="i" aria-hidden="true"><use href="#hi-hand"/></svg></span>Local Affiliates</a></li><li><a class="ab-row ab-row--m" href="blog.html"><span class="ic-sq ic-sq--s"><svg class="i" aria-hidden="true"><use href="#hi-news"/></svg></span>Blog</a></li></ul><p class="mm-sublbl">For homeowners</p><ul class="mm-list"><li><a class="ab-row ab-row--m" href="comfy-club.html"><span class="ic-sq ic-sq--s"><svg class="i" aria-hidden="true"><use href="#hi-crown"/></svg></span>Comfy Club</a></li><li><a class="ab-row ab-row--m" href="homepage-v0.3.html#prices"><span class="ic-sq ic-sq--s"><svg class="i" aria-hidden="true"><use href="#hi-card"/></svg></span>Financing</a></li><li><a class="ab-row ab-row--m" href="specials.html"><span class="ic-sq ic-sq--s"><svg class="i" aria-hidden="true"><use href="#hi-tag"/></svg></span>Specials</a></li><li><a class="ab-row ab-row--m" href="reviews.html"><span class="ic-sq ic-sq--s"><svg class="i" aria-hidden="true"><use href="#hi-star"/></svg></span>Reviews</a></li><li><a class="ab-row ab-row--m" href="contact.html"><span class="ic-sq ic-sq--s"><svg class="i" aria-hidden="true"><use href="#hi-call"/></svg></span>Contact Us</a></li></ul></div></li>
+      <li><a class="mm-link mm-link--1" href="contact.html">Contact<svg class="i" aria-hidden="true"><use href="#hi-right"/></svg></a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<section class="phero" aria-labelledby="pg-h"><div class="wrap"><nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="homepage-v0.3.html">Home</a></li><li><a href="homepage-v0.3.html#services">Services</a></li><li aria-current="page">Electrical</li></ol></nav>
+  <div class="phero-grid"><div class="phero-t" data-rv-multi><p class="eb">Services · 04</p><h1 class="ph1" id="pg-h">Electrical</h1><p class="lede">Service upgrades from 100 to 200 amps, dedicated appliance circuits, EV chargers and real-estate inspections.</p><div class="phero-acts"><button class="btn btn--ember" type="button" aria-haspopup="dialog" data-open="m-book">Request a visit<span class="chip" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></button><a class="lnk" href="#contact" data-contact="phone" data-prefix="Call "><span data-v></span></a></div></div><figure class="photo" data-rv><img src="img/svc-electrical.jpg" alt="An electrician works on a tidy home breaker panel with an insulated screwdriver." decoding="async"></figure></div></div></section><section class="sec" id="what" aria-labelledby="what-h"><div class="wrap"><div class="sh" data-rv-multi><div class="sh-a"><p class="eb">Our electrical services</p><h2 class="h2" id="what-h">From the panel to the porch light.</h2></div></div><div class="cgrid cgrid--3"><article class="ccard" data-rv="0"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg><h3 class="h3">Panels &amp; power</h3><ul><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Panel upgrades &amp; replacements</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>100 to 200 amp service</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Breaker &amp; fuse repair</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Subpanel installation</li></ul></article><article class="ccard" data-rv="1"><svg class="i" aria-hidden="true"><use href="#hi-home"/></svg><h3 class="h3">Wiring &amp; circuits</h3><ul><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Dedicated appliance circuits</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Whole-home rewiring</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>GFCI &amp; AFCI protection</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Troubleshooting &amp; diagnostics</li></ul></article><article class="ccard" data-rv="2"><svg class="i" aria-hidden="true"><use href="#hi-flash"/></svg><h3 class="h3">Lighting</h3><ul><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>LED recessed lighting</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Security &amp; landscape lighting</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Smart lighting controls</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Ceiling fan installation</li></ul></article><article class="ccard" data-rv="3"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg><h3 class="h3">EV &amp; generator hookups</h3><ul><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Level 2 EV chargers, all EV brands</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Portable generator hookups</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Whole-home surge protection</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Smart home integration</li></ul></article><article class="ccard" data-rv="0"><svg class="i" aria-hidden="true"><use href="#hi-shield"/></svg><h3 class="h3">Safety &amp; code</h3><ul><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Full system safety audits</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Code correction</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Smoke &amp; CO detector wiring</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Real estate inspections</li></ul></article></div></div></section><section class="sec" aria-labelledby="licensedloca-h"><div class="wrap"><div class="sh" data-rv-multi><div class="sh-a"><p class="eb">Why homeowners choose us</p><h2 class="h2" id="licensedloca-h">Licensed, local, upfront.</h2></div></div><ul class="chk chk--3" data-rv-multi><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Licensed professionals</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Transparent, upfront pricing</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Prompt local response</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Premium materials</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Rigorous safety testing</span></li></ul></div></section><section class="sec" aria-labelledby="electricalan-h"><div class="wrap"><div class="sh" data-rv-multi><div class="sh-a"><p class="eb">Questions</p><h2 class="h2" id="electricalan-h">Electrical, answered.</h2></div></div><div class="qa" data-rv><details><summary>How do I know if my electrical panel needs an upgrade?<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Lights flicker when the AC starts, breakers trip often, there aren’t enough outlets, or the home is over 20 years old. 200-amp service supports modern appliances and EV chargers.</p></details><details><summary>Can I install a Level 2 EV charger in my garage with my current electrical setup?<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>Level 2 needs a dedicated 240v circuit. We check your panel, and add a subpanel if needed.</p></details><details><summary>What is the benefit of whole-home surge protection over a standard power strip?<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary><p>It sits at the main panel and protects every device in the house, HVAC included.</p></details></div></div></section><section class="sec" aria-labelledby="thewholehous-h"><div class="wrap"><div class="sh" data-rv-multi><div class="sh-a"><p class="eb">Other services</p><h2 class="h2" id="thewholehous-h">The whole house, one company.</h2></div></div><div class="olinks" data-rv><a href="heating.html"><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg>Heating</a><a href="air-conditioning.html"><svg class="i" aria-hidden="true"><use href="#i-snow"/></svg>Air conditioning</a><a href="plumbing.html"><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg>Plumbing &amp; water heaters</a><a href="generators.html"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg>Generators</a><a href="air-quality.html"><svg class="i" aria-hidden="true"><use href="#i-wind"/></svg>Indoor air quality</a></div></div></section>
+</main>
+
+<!-- ============================== 10 Footer panel (closing CTA + ContactBlock) ============================== -->
+<footer class="foot on-dark" id="contact">
+  <div class="wrap">
+    <div class="fcta">
+      <p class="eb">Get started</p>
+      <h2 class="h2">Tell us what’s going on.</h2>
+      <p class="lede">Request a visit and the office will call you back to set a time.</p>
+      <div class="fcta-acts">
+        <a class="btn btn-l" href="#book">Request a visit<span class="chip" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="lnk" href="#contact" data-contact="phone" data-prefix="Call "><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span data-v class="nowrap"></span></a>
+      </div>
+    </div>
+    <hr class="fdiv">
+    <div class="fbody">
+      <div class="fbrand">
+        <p class="fwm"><img class="logo logo--foot" src="img/logo.png" alt="Superior Comfort Heating &amp; Cooling" width="504" height="392" loading="lazy" decoding="async"></p>
+        <p class="ftag">Heating, cooling, plumbing and electrical for Flat Rock and the Downriver area, since 2007.</p>
+        <address class="cb">
+          <div class="cb-row"><span class="cb-l">Phone</span><a class="lnk cb-v nowrap" href="#contact" data-contact="phone"><span data-v></span></a></div>
+          <div class="cb-row"><span class="cb-l">Address</span><span class="cb-v" data-contact="address"><span data-v></span></span></div>
+        </address>
+      </div>
+      <div class="fnavs">
+        <nav class="fnavg" aria-label="Services">
+          <p>Services</p>
+          <ul>
+            <li><a href="heating.html"><span>Heating</span></a></li>
+            <li><a href="air-conditioning.html"><span>Air conditioning</span></a></li>
+            <li><a href="plumbing.html"><span>Plumbing &amp; water heaters</span></a></li>
+            <li><a href="electrical.html"><span>Electrical</span></a></li>
+            <li><a href="generators.html"><span>Generators</span></a></li>
+            <li><a href="air-quality.html"><span>Indoor air quality</span></a></li>
+          </ul>
+        </nav>
+        <nav class="fnavg" aria-label="Company">
+          <p>Company</p>
+          <ul>
+            <li><a href="service-areas.html"><span>Service areas</span></a></li>
+            <li><a href="comfy-club.html"><span>Comfy Club</span></a></li>
+            <li><a href="financing.html"><span>Financing</span></a></li>
+            <li><a href="reviews.html"><span>Reviews</span></a></li>
+            <li><a href="specials.html"><span>Specials</span></a></li>
+          </ul>
+        </nav>
+        <nav class="fnavg" aria-label="About">
+          <p>About</p>
+          <ul>
+            <li><a href="about.html"><span>About</span></a></li>
+            <li><a href="about.html"><span>Meet the team</span></a></li>
+            <li><a href="join-our-team.html"><span>Join our team</span></a></li>
+            <li><a href="blog.html"><span>Blog</span></a></li>
+            <li><a href="contact.html"><span>Contact</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="social">
+        <p class="cb-l">Follow</p>
+        <ul>
+          <li><a href="https://www.facebook.com/superiorcomforthc/" target="_blank" rel="noopener" aria-label="Facebook (external site)"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg></a></li>
+          <li><a href="https://www.instagram.com/superior.comfort/" target="_blank" rel="noopener" aria-label="Instagram (external site)"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg></a></li>
+          <li><a href="https://www.tiktok.com/@superiorcomfort" target="_blank" rel="noopener" aria-label="TikTok (external site)"><svg class="i" aria-hidden="true"><use href="#i-tt"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/company/superior-comfort-heating-%26-cooling" target="_blank" rel="noopener" aria-label="LinkedIn (external site)"><svg class="i" aria-hidden="true"><use href="#i-in"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>Copyright © <span data-year>2026</span> Superior Comfort Heating and Cooling | All Rights Reserved</span>
+      <a href="/privacy-policy/" data-proto>Privacy Policy</a>
+      <span><a href="/accessibility/" data-proto>Accessibility</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================== S2 StickyMobileBar ============================== -->
+<nav class="smb hide-d" aria-label="Call or book" data-smb>
+  <a class="btn btn--forest" href="#contact" data-contact="phone" data-mode="href" data-aria="Call Superior Comfort at {v}"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  <a class="btn btn--ember" href="#book">Book<span class="chip" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg><svg class="i"><use href="#i-arrow"/></svg></span></a>
+</nav>
+
+<div class="toast" role="status" aria-live="polite" id="toast"></div>
+<script>
+/* Arventa motion (final touches 2026-12-05) */
+(function(){try{
+  var d=document.documentElement;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
+  d.classList.add('motion');
+  /* h1: split into words and chars, keep the real text for screen readers */
+  document.querySelectorAll('[data-split]').forEach(function(h){
+    var txt=h.textContent, out='', n=0;
+    txt.split(/ /).forEach(function(w,wi){
+      if(wi) out+=' ';
+      out+='<span class="w">'+w.replace(/./g,function(ch){return '<span class="c" style="--i:'+(n++)+'">'+ch+'</span>';})+'</span>';
+    });
+    h.innerHTML='<span class="sr-only">'+txt+'</span><span aria-hidden="true">'+out+'</span>';
+    h.classList.add('is-split');
+    var last=h.querySelectorAll('.c'); last=last[last.length-1];
+    if(last) last.addEventListener('animationend',function(){h.classList.add('is-done');});
+  });
+  /* ---- Motion v2: h2 word masks, eyebrows, area lists, count-up, progress line ---- */
+  document.querySelectorAll('main h2.h2, .cta h2.h2').forEach(function(h){
+    if(h.querySelector('*:not(br)')) return;
+    var txt=h.textContent, n=0;
+    h.innerHTML='<span class="sr-only">'+txt+'</span><span aria-hidden="true">'+txt.split(' ').map(function(w){return '<span class="wm"><span class="wi" style="--i:'+(n++)+'">'+w+'</span></span>';}).join(' ')+'</span>';
+    h.setAttribute('data-rvh','');
+  });
+  document.querySelectorAll('.atowns').forEach(function(u){u.setAttribute('data-rv-multi','');});
+  var bar=document.createElement('div'); bar.className='sprog'; bar.setAttribute('aria-hidden','true'); document.body.insertBefore(bar,document.body.firstChild);
+  (function(){
+    var cards=[].slice.call(document.querySelectorAll('.svc-list .svc'));if(!cards.length)return;
+    var tick=false;
+    function run(){
+      tick=false;var vh=innerHeight;
+      for(var i=0;i<cards.length;i++){
+        var c=cards[i],r=c.getBoundingClientRect(),n=cards[i+1],p=0;
+        if(n&&getComputedStyle(c).position==='sticky'){
+          var nr=n.getBoundingClientRect();
+          p=Math.max(0,Math.min(1,(r.bottom-nr.top)/r.height));
+        }
+        c.style.setProperty('--p',p.toFixed(3));
+        var py=((r.top+r.height/2)-vh/2)/vh;
+        c.style.setProperty('--py',Math.max(-1,Math.min(1,py)).toFixed(3));
+      }
+    }
+    function q(){if(!tick){tick=true;requestAnimationFrame(run);}}
+    addEventListener('scroll',q,{passive:true});addEventListener('resize',q);run();
+  })();
+  function count(el){
+    var m=/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/.exec(el.textContent.trim()); if(!m) return;
+    var to=parseFloat(m[2]), dec=(m[2].split('.')[1]||'').length, from=to>=1000?to-25:0, t0=null, last;
+    function f(v){return m[1]+v.toFixed(dec)+m[3];}
+    function step(t){
+      if(last!==undefined&&el.textContent!==last){return;}                 /* someone else changed it (billing toggle): stop */
+      if(t0===null)t0=t; var k=Math.min(1,(t-t0)/1200), e=1-Math.pow(1-k,3);
+      last=f(from+(to-from)*e); if(k===1) last=m[1]+m[2]+m[3]; el.textContent=last;
+      if(k<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return; var el=e.target; io2.unobserve(el);
+    if(el.hasAttribute('data-count')) count(el); else el.classList.add('is-in');});},{threshold:0,rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('[data-rvh],.eb').forEach(function(el){io2.observe(el);});
+  document.querySelectorAll('.stats dd,.rv-val,.pval-amt').forEach(function(el){ if(/\d/.test(el.textContent)){ el.setAttribute('data-count',''); io2.observe(el);} });
+  window.addEventListener('hashchange',function(){document.querySelectorAll('[data-rvh],.eb').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight) el.classList.add('is-in');});});
+  /* stagger index for [slide-multiple] children */
+  document.querySelectorAll('[data-rv-multi]').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--n',i);});});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:0});
+  document.querySelectorAll('[data-rv],[data-rv-multi]').forEach(function(el){io.observe(el);});
+  /* anything targeted by a link (e.g. #book) must never stay hidden */
+  window.addEventListener('hashchange',function(){document.querySelectorAll('[data-rv],[data-rv-multi]').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight) el.classList.add('is-in');});});
+}catch(e){document.documentElement.classList.remove('motion');}})();
+</script>
+
+<script>
+(function(){
+  var doc=document.documentElement; doc.className=doc.className.replace('no-js','js');
+  var RM=function(){return matchMedia('(prefers-reduced-motion: reduce)').matches;};
+  /* ---- ContactBlock renderer (§5.13): the only place contact strings are written ---- */
+  var C=JSON.parse(document.getElementById('site-contact').textContent);
+  document.querySelectorAll('[data-contact]').forEach(function(el){
+    var f=el.getAttribute('data-contact'), d=C[f]; if(!d||!d.value){ var r0=el.closest('.cb-row'); if(r0) r0.remove(); return; }
+    var mode=el.getAttribute('data-mode')||'text';
+    if(el.tagName==='A'){
+      if(f==='phone') el.href='tel:'+d.e164;
+      if(f==='email'&&d.value) el.href='mailto:'+d.value;
+    }
+    if(mode==='text'){ var t=el.querySelector('[data-v]')||el;
+      if(!d.value){ var row=el.closest('.cb-row'); if(row) row.remove(); return; }
+      t.textContent=(el.getAttribute('data-prefix')||'')+d.value; }
+    if(el.hasAttribute('data-aria')){ el.setAttribute('aria-label',el.getAttribute('data-aria').replace('{v}',d.value)); }
+  });
+  var ld={"@context":"https://schema.org","@type":"HVACBusiness","name":"Superior Comfort Heating & Cooling","foundingDate":"2007"};
+  if(C.address&&C.address.value){ld.address={"@type":"PostalAddress","streetAddress":C.address.street,"addressLocality":C.address.locality,"addressRegion":C.address.region,"postalCode":C.address.postal,"addressCountry":"US"};}
+  if(C.phone&&C.phone.value){ld.telephone=C.phone.e164;}
+  var s=document.createElement('script'); s.type='application/ld+json'; s.textContent=JSON.stringify(ld); document.head.appendChild(s);
+
+  /* ---- PhotoSlot fallback (§6.4.5): missing file -> labelled placeholder ---- */
+  function markMissing(img){
+    var hero=img.closest('[data-hero]');
+    if(hero){hero.classList.add('is-missing');var hf=hero.querySelector('.hero-photo');hf.setAttribute('role','img');hf.setAttribute('aria-label','Photo placeholder: hero photo not loaded.');return;}
+    var fig=img.closest('.photo'); if(!fig||fig.classList.contains('is-missing')) return;
+    fig.classList.add('is-missing'); fig.setAttribute('role','img');
+    var code=fig.querySelector('code');
+    fig.setAttribute('aria-label','Photo placeholder: '+img.alt+' File '+(code?code.textContent:'')+' not loaded.');
+  }
+  document.querySelectorAll('img').forEach(function(img){
+    img.addEventListener('error',function(){markMissing(img);});
+    if(img.complete && img.naturalWidth===0) markMissing(img);
+  });
+
+  /* ---- Menu: non-modal disclosure (v0.2 rules kept) ---- */
+  var mb=document.querySelector('.menu-btn'), mp=document.getElementById('site-menu');
+  function setMenu(open){
+    mb.setAttribute('aria-expanded',String(open));
+    mb.querySelector('.menu-l').textContent=open?'Close':'Menu';
+    mb.querySelector('use').setAttribute('href',open?'#i-close':'#i-menu');
+    mp.hidden=!open;
+  }
+  mb.addEventListener('click',function(){setMenu(mb.getAttribute('aria-expanded')!=='true');});
+  mp.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mb.getAttribute('aria-expanded')==='true'){setMenu(false);mb.focus();}});
+  document.addEventListener('click',function(e){if(mb.getAttribute('aria-expanded')==='true'&&!e.target.closest('.fnav'))setMenu(false);});
+
+
+  /* ---- Nav dropdowns: disclosure buttons; hover opens on desktop pointers ---- */
+  var ddBtns=[].slice.call(document.querySelectorAll('.dd-btn')), HOVER=matchMedia('(hover:hover) and (pointer:fine)'), ddT;
+  function ddSet(b,open){ b.setAttribute('aria-expanded',String(open)); document.getElementById(b.getAttribute('aria-controls')).hidden=!open; }
+  function ddCloseAll(except){ ddBtns.forEach(function(b){ if(b!==except) ddSet(b,false); }); }
+  ddBtns.forEach(function(b){
+    var li=b.parentNode;
+    b.addEventListener('click',function(){ var open=b.getAttribute('aria-expanded')!=='true'; ddCloseAll(b); ddSet(b,open); });
+    li.addEventListener('mouseenter',function(){ if(!HOVER.matches) return; clearTimeout(ddT); ddCloseAll(b); ddSet(b,true); });
+    li.addEventListener('mouseleave',function(){ if(!HOVER.matches) return; clearTimeout(ddT); ddT=setTimeout(function(){ ddSet(b,false); },200); });
+    li.addEventListener('focusout',function(e){ if(!li.contains(e.relatedTarget)) ddSet(b,false); });
+    li.querySelector('.dd').addEventListener('click',function(e){ if(e.target.closest('a')) ddSet(b,false); });
+  });
+  document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; var o=ddBtns.filter(function(b){return b.getAttribute('aria-expanded')==='true';})[0]; if(o){ ddSet(o,false); o.focus(); } });
+  document.addEventListener('click',function(e){ if(!e.target.closest('.has-dd')) ddCloseAll(); });
+  /* Services mega menu: hover or focus a category to show its links */
+  document.querySelectorAll('.mega-tab').forEach(function(t){
+    function show(){ var m=t.closest('.mega'); m.querySelectorAll('.mega-tab').forEach(function(x){x.classList.toggle('is-on',x===t);}); m.querySelectorAll('.mega-pane').forEach(function(p){p.classList.toggle('is-on',p.id===t.getAttribute('data-pane'));}); }
+    t.addEventListener('mouseenter',show); t.addEventListener('focus',show);
+  });
+  /* mobile tree: nested disclosures */
+  document.querySelectorAll('.mm-btn').forEach(function(b){
+    b.addEventListener('click',function(){ var open=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',String(open)); document.getElementById(b.getAttribute('aria-controls')).hidden=!open; });
+  });
+
+  /* ---- Popups: Yes = call, No / every #book link = form, gas = safety steps ---- */
+  var form=document.getElementById('book'), mBook=document.getElementById('m-book'), done=mBook.querySelector('[data-done]');
+  function openM(id,opener){
+    var d=document.getElementById(id); if(!d||!d.showModal) return null;
+    document.querySelectorAll('dialog[open]').forEach(function(o){ if(o!==d) o.close(); });
+    if(!d.open) d.showModal();
+    return d;
+  }
+  document.querySelectorAll('[data-open]').forEach(function(b){
+    b.addEventListener('click',function(){ var d=openM(b.getAttribute('data-open'));
+      if(d&&d.id==='m-call') d.querySelector('.callpanel a').focus({preventScroll:true});
+      if(d&&d.id==='m-book') focusBook(null); });
+  });
+  document.querySelectorAll('dialog.modal').forEach(function(d){
+    d.addEventListener('click',function(e){ if(e.target===d) d.close(); });          /* click on the backdrop */
+    d.querySelectorAll('[data-close]').forEach(function(x){ x.addEventListener('click',function(){ d.close(); }); });
+  });
+  function resetBook(){
+    if(done.hidden) return;
+    form.reset(); form.hidden=false; done.hidden=true;
+    form.querySelectorAll('[aria-invalid]').forEach(function(el){el.removeAttribute('aria-invalid');});
+    form.querySelectorAll('[id$="-err-h"]').forEach(function(el){el.hidden=true;});
+  }
+  mBook.addEventListener('close',resetBook);
+  function focusBook(pick){
+    (pick?form.querySelector('input[name=intent-h]:checked'):(form.querySelector('input[name=svc-h]:checked')||form.querySelector('input[name=svc-h]'))).focus({preventScroll:true});
+    mBook.scrollTop=0;
+  }
+  function goBook(svc){
+    resetBook();
+    var pick=null;
+    if(svc){ pick=form.querySelector('input[name=svc-h][value="'+svc+'"]'); if(pick){ pick.checked=true; document.getElementById('svc-h').removeAttribute('aria-invalid'); document.getElementById('svc-err-h').hidden=true; } }
+    if(openM('m-book')) focusBook(pick);
+    else form.scrollIntoView({block:'start'});
+  }
+  document.querySelectorAll('a[href="#book"]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();goBook(a.getAttribute('data-svc'));});
+  });
+
+  var RULES={
+    'svc-h':[function(){return !!form.querySelector('input[name=svc-h]:checked');},function(){return form.querySelector('input[name=svc-h]');}],
+    'name-h':[function(){return document.getElementById('name-h').value.trim().length>=2;},function(){return document.getElementById('name-h');}],
+    'tel-h':[function(){return document.getElementById('tel-h').value.replace(/\D/g,'').length===10;},function(){return document.getElementById('tel-h');}],
+    'zip-h':[function(){return /^\d{5}$/.test(document.getElementById('zip-h').value.trim());},function(){return document.getElementById('zip-h');}]
+  };
+  function check(id){var ok=RULES[id][0](), el=document.getElementById(id), err=document.getElementById(id.replace('-h','-err-h'));
+    el.setAttribute('aria-invalid',ok?'false':'true'); err.hidden=ok; return ok;}
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); var first=null;
+    ['svc-h','name-h','tel-h','zip-h'].forEach(function(id){ if(!check(id)&&!first) first=RULES[id][1](); });
+    if(first){ first.focus(); return; }
+    done.querySelector('[data-done-name]').textContent=document.getElementById('name-h').value.trim().split(/\s+/)[0];
+    done.querySelector('[data-done-tel]').textContent=document.getElementById('tel-h').value;
+    form.hidden=true; done.hidden=false; mBook.scrollTop=0; done.focus({preventScroll:true});
+  });
+  /* live re-validation once a field has been flagged */
+  Object.keys(RULES).forEach(function(id){
+    var el=document.getElementById(id);
+    ['input','change','blur'].forEach(function(ev){el.addEventListener(ev,function(){ if(el.getAttribute('aria-invalid')==='true') check(id); },true);});
+  });
+  /* phone: format as (734) 555-0123 while typing; US 10 digits */
+  var tel=document.getElementById('tel-h');
+  tel.addEventListener('input',function(){
+    var d=tel.value.replace(/\D/g,''); if(d.length===11&&d[0]==='1') d=d.slice(1); d=d.slice(0,10);
+    tel.value=d.length>6?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):d.length>3?'('+d.slice(0,3)+') '+d.slice(3):d;
+  });
+  var zipEl=document.getElementById('zip-h');
+  zipEl.addEventListener('input',function(){ zipEl.value=zipEl.value.replace(/\D/g,'').slice(0,5); });
+
+  /* ---- Sticky bar hides while a field has focus ---- */
+  var smb=document.querySelector('[data-smb]');
+  document.addEventListener('focusin',function(e){if(e.target.matches('.inp'))smb.classList.add('is-hidden');});
+  document.addEventListener('focusout',function(e){if(e.target.matches('.inp'))smb.classList.remove('is-hidden');});
+
+  /* ---- Billing toggle: no "save" badge; $240 = 12 x $20 ---- */
+  var live=document.getElementById('bill-live');
+  document.querySelectorAll('input[name=billing]').forEach(function(r){
+    r.addEventListener('change',function(){
+      if(!r.checked) return; var y=r.value==='y';
+      document.querySelectorAll('[data-m]').forEach(function(el){el.textContent=el.getAttribute(y?'data-y':'data-m');});
+      live.textContent=y?'Showing the yearly price.':'Showing the monthly price.';
+    });
+  });
+
+  /* ---- Stars: outline + filled, partial by clipping ---- */
+  var star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.7972 2.90494C13.2554 3.57043 13.9479 4.70769 14.6514 6.04507C15.1942 7.07701 15.4657 7.59298 15.8551 7.86959C16.2444 8.14621 16.812 8.2313 17.9472 8.40149C19.5204 8.63736 20.6806 8.89214 21.3467 9.05516C21.735 9.15017 21.9976 9.50036 21.9976 9.9001C21.9976 10.1262 21.9127 10.344 21.7606 10.5113C21.0637 11.2777 20.3487 12.0836 19.4701 12.961C18.605 13.8249 18.1724 14.2569 18.0253 14.7261C17.8781 15.1954 17.9834 15.7792 18.1939 16.9469C18.3735 17.9433 18.5569 19.1306 18.6921 20.4219C18.7528 21.0024 18.2921 21.5 17.7085 21.5C17.6522 21.5 17.5967 21.4962 17.542 21.4824C17.0502 21.3578 15.919 20.7845 14.1246 19.7243C13.0722 19.1025 12.5461 18.7917 11.9993 18.7917C11.4526 18.7917 10.9265 19.1026 9.87427 19.7244C8.08025 20.7845 6.94977 21.3578 6.45797 21.4824C6.40334 21.4962 6.34784 21.5 6.29148 21.5C5.70788 21.5 5.24716 21.0024 5.30793 20.4219C5.44314 19.1306 5.6265 17.9433 5.80612 16.9469C6.01661 15.7792 6.12186 15.1954 5.97471 14.7261C5.82756 14.2569 5.395 13.8249 4.52987 12.961C3.65132 12.0836 2.93633 11.2777 2.23944 10.5113C2.08729 10.344 2.00244 10.1262 2.00244 9.9001C2.00244 9.50036 2.265 9.15017 2.65328 9.05516C3.31945 8.89214 4.4796 8.63736 6.05284 8.40149C7.18801 8.2313 7.75559 8.14621 8.14498 7.86958C8.53437 7.59295 8.80577 7.07698 9.34859 6.04505C10.0521 4.70768 10.7445 3.57044 11.2026 2.90495C11.3825 2.64364 11.6827 2.5 11.9999 2.5C12.3171 2.5 12.6173 2.64364 12.7972 2.90494Z"/></svg>';
+  document.querySelectorAll('.stars span').forEach(function(sp){sp.innerHTML=star+star+star+star+star;});
+
+  /* ---- Before / after: native range drives --pos, no transition ---- */
+  var fr=document.querySelector('.ba-frame'), rg=fr.querySelector('.ba-range');
+  function upd(){var n=+rg.value; fr.style.setProperty('--pos',n+'%'); rg.setAttribute('aria-valuetext',n+'% before, '+(100-n)+'% after');}
+  if(doc.classList.contains('motion')&&'IntersectionObserver' in window){
+    var baTouched=false; ['pointerdown','keydown','touchstart'].forEach(function(ev){rg.addEventListener(ev,function(){baTouched=true;});});
+    var baIO=new IntersectionObserver(function(es){ if(!es[0].isIntersecting) return; baIO.disconnect();
+      var keys=[[0,50],[600,30],[1300,70],[1900,50]], t0=null;
+      setTimeout(function(){ requestAnimationFrame(function step(t){ if(baTouched) return; if(t0===null)t0=t; var dt=t-t0, i=1; while(i<keys.length-1&&dt>keys[i][0]) i++;
+        var a=keys[i-1], b=keys[i], k=Math.min(1,Math.max(0,(dt-a[0])/(b[0]-a[0]))), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+        rg.value=Math.round(a[1]+(b[1]-a[1])*e); upd(); if(dt<keys[keys.length-1][0]) requestAnimationFrame(step); else {rg.value=50; upd();} }); },900);
+    },{threshold:0.5}); baIO.observe(fr);
+  }
+  rg.addEventListener('input',upd); upd();
+
+  /* ---- FAQ accordion: opacity only, several open at once, #faq-… opens ---- */
+  function toggle(b,force){
+    var open=force!==undefined?force:b.getAttribute('aria-expanded')!=='true';
+    var p=document.getElementById(b.getAttribute('aria-controls'));
+    b.setAttribute('aria-expanded',String(open));
+    if(RM()){p.hidden=!open;return;}
+    if(open){p.hidden=false;var h=p.scrollHeight;p.style.height='0px';p.classList.add('is-hid');p.offsetHeight;p.style.height=h+'px';p.classList.remove('is-hid');
+      p.addEventListener('transitionend',function te(ev){if(ev.propertyName!=='height')return;p.style.height='';p.removeEventListener('transitionend',te);});}
+    else{p.style.height=p.scrollHeight+'px';p.offsetHeight;p.style.height='0px';p.classList.add('is-hid');
+      p.addEventListener('transitionend',function te(ev){if(ev.propertyName!=='height')return;p.hidden=true;p.style.height='';p.classList.remove('is-hid');p.removeEventListener('transitionend',te);});}
+  }
+  document.querySelectorAll('[data-fa]').forEach(function(p){p.hidden=true;});
+  document.querySelectorAll('.fq button').forEach(function(b){b.addEventListener('click',function(){toggle(b);});});
+  function openHash(){ if(location.hash.indexOf('#faq-')===0){var it=document.getElementById(location.hash.slice(1)); if(it){toggle(it.querySelector('button'),true); it.scrollIntoView();}}}
+  openHash(); window.addEventListener('hashchange',openHash);
+
+  /* ---- Prototype only: links to pages that aren't built yet show a note ---- */
+  var toast=document.getElementById('toast'), tt;
+  document.querySelectorAll('[data-proto]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      toast.textContent=a.getAttribute('data-proto')||('Prototype: this goes to '+a.getAttribute('href')+' on the finished site.');
+      toast.classList.add('is-on'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('is-on');},3500);
+    });
+  });
+
+  document.querySelectorAll('[data-year]').forEach(function(el){el.textContent=new Date().getFullYear();});
+})();
+</script>
+<script>
+/* Town picker -> map (§6.20) */
+(function(){
+  var ifr=document.getElementById('amap-if');if(!ifr)return;
+  var g=document.getElementById('amap-g'),t=document.getElementById('amap-t'),btns=[].slice.call(document.querySelectorAll('.atown'));
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    if(b.getAttribute('aria-pressed')==='true')return;
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    var q=b.getAttribute('data-q')+', MI';
+    ifr.src='https://www.google.com/maps?q='+encodeURIComponent(q)+'&z=12&output=embed';
+    ifr.title='Map of '+q;g.textContent=b.getAttribute('data-g');t.textContent=q;
+    var r=ifr.getBoundingClientRect();
+    if(innerWidth<1024&&(r.top<0||r.bottom>innerHeight))ifr.parentNode.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });});
+})();
+</script>
+</body>
+</html>
